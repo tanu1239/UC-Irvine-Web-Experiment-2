@@ -16,12 +16,6 @@ var pages = [
     "demographics.html",
 ];
 
-<<<<<<< HEAD
-
-=======
-var fhis = null
->>>>>>> b9dfe71088d465f54f4e916be9238dea8cb70700
-
 /********************
  * HTML manipulation
  * All HTML files in the templates directory are requested
@@ -104,24 +98,18 @@ var welcome = {
 */
 
 
-<<<<<<< HEAD
 
 /*
 roundInfo specifies the horizon and bandit means for each game.  */
 var roundInfo = [
     ["1L1","1L2","1L3","1R4","1B5"],
     ["1L1","1L2","1R3","1L4","1B5"],
-]
+];
 var trialInfo = null; // trialInfo holds the trial-by-trial info generated during a particular game.
 var numTrials = null; // numTrials counts trials in a game, with free choice starting at 4
 
 var experiment=[];
-var currentRound = [];// h
-=======
-/* Global variables */
-var sqPosition = null;
-var experiment=[];
-var currentRound = [];
+
 
 /*
 Matrix specifies trial information. So far this will just hold the horizon 1
