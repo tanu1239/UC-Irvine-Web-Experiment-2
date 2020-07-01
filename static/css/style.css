@@ -1,0 +1,43 @@
+p.begin {
+    font-family: "Big Caslon";
+    font-size: 20px;
+}
+
+div.image {
+    position: relative;
+    width: 100%;
+}
+
+
+p.selectionPrompt {
+    position: relative;
+    bottom: 200px;
+    left: 40px;
+    font-size: 20px;
+    font-family: "Big Caslon";
+    color: green;
+}
+
+h1 {
+    position: fixed;
+    bottom: 350px;
+    left: 0;
+    width: 100%;
+    font-size: 20px;
+    font-family: "Big Caslon";
+}
+
+h2 {
+    position: fixed;
+    font-size: 20px;
+    font-family: "Big Caslon";
+}
+
+h3 {
+    position: absolute;
+    bottom: 200px;
+    right: 40px;
+    width: 100%;
+    font-size: 40px;
+    font-family: "Big Caslon";
+}
