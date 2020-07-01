@@ -16,7 +16,11 @@ var pages = [
     "demographics.html",
 ];
 
+<<<<<<< HEAD
 
+=======
+var fhis = null
+>>>>>>> b9dfe71088d465f54f4e916be9238dea8cb70700
 
 /********************
  * HTML manipulation
@@ -100,6 +104,7 @@ var welcome = {
 */
 
 
+<<<<<<< HEAD
 
 /*
 roundInfo specifies the horizon and bandit means for each game.  */
@@ -112,6 +117,33 @@ var numTrials = null; // numTrials counts trials in a game, with free choice sta
 
 var experiment=[];
 var currentRound = [];// h
+=======
+/* Global variables */
+var sqPosition = null;
+var experiment=[];
+var currentRound = [];
+
+/*
+Matrix specifies trial information. So far this will just hold the horizon 1
+information (5 trials total)
+
+This would need to hold all the possible combinations of choosing. Get unequal uncertainty
+(1x, 3x). Or get equal uncertainty (2x,2x).
+
+Can we shuffle within each row? That wouldn't work with how it's set up...
+
+Instead of this, should we try to use a filled in square positioned correctly to signify which
+side to choose during forced-choice trials? Then we could randomize where the box is instead
+of physically trying to randomize the image order.
+
+*/
+/*var trialInfo = [
+    ["1L1","1L2","1L3","1R4","1B5"],
+    ["1L1","1L2","1R3","1L4","1B5"],
+]*/
+
+
+>>>>>>> b9dfe71088d465f54f4e916be9238dea8cb70700
 
 /* Stimulus HTML template for the choice screen */
 var trialStimTemplate =
