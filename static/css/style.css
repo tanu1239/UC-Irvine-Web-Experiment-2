@@ -1,43 +1,133 @@
-p.begin {
-    font-family: "Big Caslon";
-    font-size: 20px;
+body {
+    padding:0px;
+    margin: 0px;
+    background-color: white;
+    color: black;
+    font-weight: 300;
+    font-size: 12pt;
+    line-height: 1.3em;
 }
 
-div.image {
-    position: relative;
+/* input labels */
+.label {
+    color: white;
+    padding: 3px;
+}
+
+/* image auto-resizing */
+img {
     width: 100%;
+    height: auto;
 }
 
+/* text styling */
+strong {
+    font-weight: 600;
+}
 
-p.selectionPrompt {
-    position: relative;
-    bottom: 200px;
-    left: 40px;
-    font-size: 20px;
-    font-family: "Big Caslon";
-    color: green;
+.warm {
+    color: steelblue;
+    text-align: justify;
+}
+
+.cool {
+    color: #ccccff;
 }
 
 h1 {
-    position: fixed;
-    bottom: 350px;
-    left: 0;
-    width: 100%;
-    font-size: 20px;
-    font-family: "Big Caslon";
+    margin-top: 0px;
 }
 
-h2 {
-    position: fixed;
-    font-size: 20px;
-    font-family: "Big Caslon";
+
+/* these are all the same for now, but easy to modify individually */
+#container-not-an-ad, #container-error, #container-exp, #container-consent, #container-instructions {
+    background: white;
+    margin: 30px;
 }
 
-h3 {
+/* ad.html  - the ad that people view first */
+#adlogo {
+    width: 140px;
+    padding: 2px;
+    border: 1px solid #ccc;
+    margin-right: 1em;
+}
+
+/* consent.html - the consent form */
+#consent {
+    margin: 0 auto;
+    margin-top: 0;
+    width: 800px;
+    font-size: 100%;
+    line-height: 1.5;
+}
+
+
+/* demographics.html - the demographics form */
+#demographics {
+    margin: 0 auto;
+    margin-top: 0;
+    width: 800px;
+    font-size: 100%;
+    line-height: 1.5;
+    text-align: left;
+}
+
+input[type="radio"] {
+    margin-right: 2px;
+    margin-left: 12px;
+}
+
+input[type="checkbox"] {
+    margin-right: 5px;
+}
+
+h1, h2, h3, h4, h5, h6 {
+    line-height: 1.3;
+}
+
+.legal {
+    text-align: justify;
+    font-size: 11pt;
+}
+
+
+
+#left_bandit {
     position: absolute;
-    bottom: 200px;
-    right: 40px;
-    width: 100%;
-    font-size: 40px;
-    font-family: "Big Caslon";
+    height: 130px;
+    width: 130px;
+    left: 15%;
+    top: 30%;
+}
+
+#right_bandit {
+    position: absolute;
+    height: 130px;
+    width: 130px;
+    left: 30%;
+    top: 30%;
+}
+
+#available_slot{
+    position: absolute;
+    height: 180px;
+    width: 180px;
+    left: 190px;
+    top: 34%;
+    display: none;
+}
+
+p.not_chosen {
+    position: absolute;
+    top: 50%;
+    left: 18%;
+    font-size:22px
+}
+
+p.reward {
+    position: absolute;
+    top: 50%;
+    left: 58%;
+    font-size:22px
 }

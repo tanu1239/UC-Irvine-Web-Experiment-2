@@ -4,6 +4,23 @@
  *     utils.js
  */
 
+/*  USE IMAGES INSTEAD OF INSTRUCTION TXT BELOW
+var instruct_text1 = ["<p class='begin'>Every time you choose to play a particular bandit, the payoff will " +
+"be shown like this.</p><div class='image'> <img src='images/horizon1.png'><p class='begin'>Press any key.</p><p class='begin'>"]
+var instruct_text2 = ["For example, in this case, the left bandit has been played and is paying" +
+"out 77 points.</p><p class='begin'>Press any key.</p></div>"]
+var instruct_text3 = ["<p>Each bandit tends ot pay out about the same amount of reward on" +
+"average, but there is variability in the reward on any given play.</p><p>" +
+"For example, the average reward of the bandit on the right might be 50" +
+"points, but the first play we might see a reward of 52 points because of" +
+"the variability. On the second play, we might get 56 points. If we open a" +
+"third box on the right, we may get 45 points this time. And so on... such " +
+"that if we were to play the right bandit 10 times in a row we might see" +
+"these rewards.</p><p>" +
+"Press any key.</p>"]
+var instruct_text4 = ["<p>Both bandits will have the same kind of variability etc etc etc</p>"]
+ */
+
 // Initalize psiturk object
 var psiTurk = new PsiTurk(uniqueId, adServerLoc, mode);
 
@@ -77,15 +94,7 @@ var demographics = {
  ********************/
 
 /*
-Welcome & Instruction Pages
-
-var welcome = {
-    type: "instructions",
-    pages: welcome_message,
-    show_clickable_nav: true,
-    button_label_next: label_next_button,
-    allow_backward: false
-};
+Welcome & Instruction Pages: USE IMAGES INSTEAD?
 
     var instructions = {
         type: "instructions",
@@ -100,38 +109,16 @@ var welcome = {
 
 
 /*
-roundInfo specifies the horizon and bandit means for each game.  */
+roundInfo specifies the horizon, info positions and bandit means for each game.  */
 var roundInfo = [
     ["1L1","1L2","1L3","1R4","1B5"],
     ["1L1","1L2","1R3","1L4","1B5"],
 ];
-var trialInfo = null; // trialInfo holds the trial-by-trial info generated during a particular game.
-var numTrials = null; // numTrials counts trials in a game, with free choice starting at 4
 
+var trialInfo = []; // trialInfo holds the trial-by-trial info generated during a particular game.
+var numTrials = null; // numTrials counts trials in a game, with free choice starting at 4
 var experiment=[];
 
-
-/*
-Matrix specifies trial information. So far this will just hold the horizon 1
-information (5 trials total)
-
-This would need to hold all the possible combinations of choosing. Get unequal uncertainty
-(1x, 3x). Or get equal uncertainty (2x,2x).
-
-Can we shuffle within each row? That wouldn't work with how it's set up...
-
-Instead of this, should we try to use a filled in square positioned correctly to signify which
-side to choose during forced-choice trials? Then we could randomize where the box is instead
-of physically trying to randomize the image order.
-
-*/
-/*var trialInfo = [
-    ["1L1","1L2","1L3","1R4","1B5"],
-    ["1L1","1L2","1R3","1L4","1B5"],
-]*/
-
-
->>>>>>> b9dfe71088d465f54f4e916be9238dea8cb70700
 
 /* Stimulus HTML template for the choice screen */
 var trialStimTemplate =
