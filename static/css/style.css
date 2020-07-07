@@ -62,7 +62,6 @@ h1 {
     line-height: 1.5;
 }
 
-
 /* demographics.html - the demographics form */
 #demographics {
     margin: 0 auto;
@@ -91,25 +90,7 @@ h1, h2, h3, h4, h5, h6 {
     font-size: 11pt;
 }
 
-
-
-#left_bandit {
-    position: absolute;
-    height: 130px;
-    width: 130px;
-    left: 15%;
-    top: 30%;
-}
-
-#right_bandit {
-    position: absolute;
-    height: 130px;
-    width: 130px;
-    left: 30%;
-    top: 30%;
-}
-
-#available_slot{
+#selection_square{
     position: absolute;
     height: 180px;
     width: 180px;
@@ -118,16 +99,69 @@ h1, h2, h3, h4, h5, h6 {
     display: none;
 }
 
-p.not_chosen {
-    position: absolute;
-    top: 50%;
-    left: 18%;
-    font-size:22px
+
+table {
+    width: 20%;
+    float: left;
+    color: black;
+    margin-right: 20%;
+    text-align: center;
+    border-collapse: collapse;
 }
 
-p.reward {
+
+
+#tr1 {
+    border: 2px solid red;
+    height: 50px;
+}
+
+#tr2 {
+    border: 2px solid blue;
+    height: 50px;
+}
+
+#table1, th, td {
+
+    border-collapse: collapse;
+    width: 20%;
+}
+
+#table2, th, td {
+    border: 1px solid blue;
+    border-collapse: collapse;
+}
+
+
+#left_available{
     position: absolute;
-    top: 50%;
-    left: 58%;
-    font-size:22px
+    height: 180px;
+    width: 180px;
+    left: 190px;
+    top: 34%;
+    display: none;
+}
+
+#right_available{
+    position: absolute;
+    height: 180px;
+    width: 180px;
+    left: 190px;
+    top: 34%;
+    display: none;
+}
+
+
+p#left_selection_prompt {
+    position: absolute;
+    top: 60%;
+    bottom: 20%;
+    display: none;
+}
+
+p#right_selection_prompt {
+    position: absolute;
+    top: 60%;
+    bottom: 20%;
+    display: none;
 }

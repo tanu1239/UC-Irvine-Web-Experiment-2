@@ -45,7 +45,7 @@ var pages = [
 var check_demo = function() {
     var demoNames = ["Gender", "Ethnicity", "Race"];
     var demoResponses = [];
-    for (var j = 0, k = demoNames.length; j < k; j++) {
+    for (var j = 0; j < demoNames.length; j++) {
         var checkit = 0;
         var demoVal = document.getElementsByName(demoNames[j]);
         for (var i = 0, l = demoVal.length; i < l; i++) {
@@ -107,162 +107,98 @@ Welcome & Instruction Pages: USE IMAGES INSTEAD?
 */
 
 
-
-/*
-roundInfo specifies the horizon, info positions and bandit means for each game.  */
-var roundInfo = [
+// Global variables:
+var roundInfo = [  // roundInfo matrix specifies the horizon, info positions and bandit means for each game.
     ["1L1","1L2","1L3","1R4","1B5"],
     ["1L1","1L2","1R3","1L4","1B5"],
 ];
-
-var trialInfo = []; // trialInfo holds the trial-by-trial info generated during a particular game.
+var currentRound = []; // currentRound holds the round specs during a particular round.
+var trialInfo = []; // trialInfo holds the info for all trials generated during a particular game.
 var numTrials = null; // numTrials counts trials in a game, with free choice starting at 4
 var experiment=[];
+var chosBandit = null;
+var select = null;
+var reward = null;
+var avail = [0, 0, 0, 1];
 
 
-/* Stimulus HTML template for the choice screen */
+/* Stimulus HTML template for the choice screen: USE TABLE FOR TRIAL INFO*/
 var trialStimTemplate =
-    "<div id='selected'>" +
-    "<img src='static/images/pieSquare.png' alt='Pie Selection square'  id='pie_selection_square' onload='selectSquare()'> " +
-    "<img src='static/images/autoSquare.png' alt='Auto Selection square'  id='auto_selection_square'> " +
+    "<div>" +
+    "<img src='static/images/selectSquare.png' alt='Selection square'  id='selection_square' onload='setDisplay()'> " +
     "</div>" +
-    "<div id ='reward'>" +
-    "<p class='blue_reward'> $blue_amt </p>" +
-    "<p class='green_reward'> $green_amt </p>" +
-    "<p class='red_reward'> $red_amt </p>" +
-    "</div>" +
-    "<div id='pie_charts'>"+
-    "<img src='static/images/img_1' alt='Left Pie Chart' class='left_chart' >" +
-    "<img src='static/images/img_2' alt='Right Pie Chart' class='right_chart'>" +
-    "</div>"+
+    "<table id='table1'>" +
+    "<tr>" +
+    "<td> </td>" +
+    "</tr>" +
+    "</table>" +
+    "<table id='table2'>" +
+    "<tr>" +
+    "<td> </td>" +
+    "</tr>" +
+    "</table>" +
     "<div id='prompt'>" +
     "<p id='left_selection_prompt' style='left: 17%'> Press LEFT arrow to select. </p>" +
     "<p id='right_selection_prompt' style='left: 61%'> Press Right arrow to select. </p>" +
     "</div>";
 
-
-/* Returns the stimulus HTML string for the choice screen with the numbers and XXs replaced */
-function trialSetImages(img1, img2, redReward, greenReward, blueReward, stimTemplate) {
-    var imgMap = {
-        img_1: img1 + ".png",
-        img_2: img2 + ".png",
-        red_amt: redReward,
-        green_amt: greenReward,
-        blue_amt: blueReward,
-
-    };
-    return stimTemplate.replace(/img_1|img_2|blue_amt|green_amt|red_amt/gi, function(matched) {
-        return imgMap[matched];
-    });
-}
-
-
-function selectSquare(){
-    if (select === 1){
-        if (chosPie === 37) {
-            document.getElementById('pie_selection_square').style.left = "190px";
-            document.getElementById('pie_selection_square').style.display = "inline";
-        } else if (chosPie === 39) {
-            document.getElementById('pie_selection_square').style.left = "650px";
-            document.getElementById('pie_selection_square').style.display = "inline";
+function setDisplay() {
+    if (select === 0) {
+        // change color of available cell(s)
+        if (numTrials<=3) {
+            if ((currentRound[0] == 1 && avail[numTrials] == 0) || (currentRound[0] == 2 && avail[numTrials] == 1)) {
+                document.getElementById("table1").rows[trialInfo.length].cells[0].bgColor = "green";
+                document.getElementById("table2").rows[trialInfo.length].cells[0].innerHTML = "XX";
+            } else if ((currentRound[0] == 2 && avail[numTrials] == 1) || (currentRound[0] == 1 && avail[numTrials] == 0)) {
+                document.getElementById("table2").rows[trialInfo.length].cells[0].bgColor = "green";
+                document.getElementById("table1").rows[trialInfo.length].cells[0].innerHTML = "XX";
+            }
+        } else if (numTrials>3) {
+            document.getElementById("table1").rows[trialInfo.length].cells[0].bgColor = "green";
+            document.getElementById("table2").rows[trialInfo.length].cells[0].bgColor = "green";        }
+    } else if (select === 1) {
+        // show selection square
+        // Get coordidnates from selection side (x-axis) + y*numTrials (y-axis)
+        if (chosBandit === 37) {
+            document.getElementById('selection_square').style.left = "190px";
+            document.getElementById('selection_square').style.top = "190px"; // change to y-variable
+            document.getElementById('selection_square').style.display = "inline";
+        } else if (chosBandit === 39) {
+            document.getElementById('selection_square').style.left = "650px";
+            document.getElementById('selection_square').style.top = "190px"; // change to y-variable
+            document.getElementById('selection_square').style.display = "inline";
         }
     } else if (select === 2) {
-        if (chosRoom === 37) {
-            document.getElementById('room_selection_square').style.left = "125px";
-            document.getElementById('room_selection_square').style.display = "inline";
-        } else if (chosRoom === 39) {
-            document.getElementById('room_selection_square').style.left = "575px";
-            document.getElementById('room_selection_square').style.display = "inline";
+    // display reward info and print table-specific txt strings reflecting XXs or $ amount in trialInfo
+        if (chosBandit === 37) {
+            document.getElementById("table1").rows[trialInfo.length].cells[0].innerHTML = reward;
+            document.getElementById("table2").rows[trialInfo.length].cells[0].innerHTML = "XX";
+            trialInfo[numTrials].push=[reward, "XX"];
+        } else if (chosBandit === 39) {
+            document.getElementById("table2").rows[trialInfo.length].cells[0].innerHTML = reward;
+            document.getElementById("table1").rows[trialInfo.length].cells[0].innerHTML = "XX";
+            trialInfo[numTrials].push=["XX", reward];
         }
-    } else if (select === 0) {
-        if (autoSelect === 37) {
-            document.getElementById('auto_selection_square').style.left = "190px";
-            document.getElementById('auto_selection_square').style.display = "inline";
-            document.getElementById('left_selection_prompt').style.display = "inline";
-        } else if (autoSelect === 39) {
-            document.getElementById('auto_selection_square').style.left = "650px";
-            document.getElementById('auto_selection_square').style.display = "inline";
-            document.getElementById('right_selection_prompt').style.display = "inline";
-        }
-    } else if (select === 3) {
-        document.getElementById('right_selection_prompt').style.display = "inline";
-        document.getElementById('left_selection_prompt').style.display = "inline";
+    }
+    // display previous rewards and XXs
+    for (var i = 0; i < trialInfo.length-1; i++) {
+        document.getElementById("table1").rows[i].cell[0].innerHTML = trialInfo[i][1];
+        document.getElementById("table2").rows[i].cell[0].innerHTML = trialInfo[i][2];
     }
 }
 
 
-/* Shows the choice in a room - 2 pie charts */
-var showTrial = {
-    type: "html-keyboard-response",
-    choices: [37,39],
-    data: {rewVal: null, rewCol: null},
-    stimulus: function() {
-        currentRound.push = trialInfo.shift();
-        select = 3;
-        if (chosRoom === 37) { // Left, Get the first two images
-            if (currentRound[4][0] === 'a') {
-                select = 0;
-                autoSelect = autoList.shift();
-            }
-            room = trialSetImages(currentRound[0], currentRound[1], currentRound[17], currentRound[18], currentRound[19], trialStimTemplate);
-            console.log("Showing Room Stim: ", room);
-            return room;
-        } else if (chosRoom === 39) { // Right, Get the last two images
-            if (currentRound[4][1] === 'a') {
-                select = 0;
-                autoSelect = autoList.shift();
-            }
-            room = trialSetImages(currentRound[2], currentRound[3], currentRound[20], currentRound[21], currentRound[22], trialStimTemplate);
-            console.log("Showing Room Stim: ", room);
-            return room
-        } else {
-            return "<p>Error Occurred</p>"
-        }
-    },
-    on_finish: function(data) {
-        reward = determineReward();
-        data.rewVal = reward.value;
-        data.rewCol = reward.color;
-        if (select === 0 && data.key_press !== autoSelect) {
-            alert('Please select the indicated option during auto-play.');
-            chosPie = autoSelect;
-            select = 1;
-        } else {
-            chosPie = data.key_press;
-            select = 1;
-        }
-        if (data.key_press === 37 && chosRoom === 37) {
-            data.chosPie = [currentRound[0]];
-        } else if (data.key_press === 39 && chosRoom === 37) {
-            data.chosPie = [currentRound[1]];
-        } else if (data.key_press === 37 && chosRoom === 39) {
-            data.chosPie = [currentRound[2]];
-        } else if (data.key_press === 39 && chosRoom === 39) {
-            data.chosPie = [currentRound[3]];
-        }
+function determineReward() {
+    let distU;
+    if (chosBandit === 37) {
+        distU = roundInfo[1];
+    } else if (chosBandit === 39) {
+        distU = roundInfo[2];
     }
-};
+    let reward = 10; // draw value from normal distribution with mean U and a fixed variance.
+    return {reward};
+}
 
-
-var showSelect = {
-    type: "html-keyboard-response",
-    trial_duration: 700,
-    choices: jsPsych.NO_KEYS,
-    stimulus: function() {
-        if (select === 1) {
-            if (chosPie === 37 || chosPie === 39) {
-                console.log("Showing Room Select: ", room);
-                return room
-            }
-        } else if (select === 2) {
-            if (chosRoom === 37 || chosRoom === 39) {
-                return next;
-            }
-        } else {
-            return "<p>Error Occurred</p>"
-        }
-    }
-};
 
 var fixation = {
     type: 'html-keyboard-response',
@@ -271,13 +207,77 @@ var fixation = {
     trial_duration: 1000,
 };
 
+var nxtRound = {
+    type: 'html-keyboard-response',
+    stimulus: '<div style="font-size:35px;">Wait for the next gambling round to begin</div>',
+    choices: jsPsych.NO_KEYS,
+    trial_duration: 1000,
+    on_finish: function() {
+        avail = jsPsych.randomization.shuffle(avail);
+        currentRound=roundInfo.shift();
+        numTrials=0;
+        trialInfo=[];
+        numCells=currentRound[0];
+        for (let t=0; t<numCells; t++) {
+           var row = document.getElementById("Bandit_1").insertRow(Bandit_1.length);
+           row.id = "tr1";
+           row.insertCell(0);
+           var row = document.getElementById("Bandit_2").insertRow(Bandit_2.length);
+           row.id = "tr2";
+           row.insertCell(0);
+        }
+    }
+};
 
-experiment.push(demographics, welcome, instructions);
+/* Shows the choice in a room - 2 pie charts */
+var showTrial = {
+    type: "html-keyboard-response",
+    choices: [37,39],
+    data: {rewVal: null, rewCol: null},
+    stimulus: function() {
+        // specify trialInfo: available slots,
+        trialInfo[numTrials].push = currentRound;
+        numTrials++;
+        select = 0;
+        return trialStimTemplate
+    },
+    on_finish: function(data) {
+        reward = determineReward();
+        data.rewVal = reward.value;
+        chosBandit = data.key_press;
+    }
+};
+
+var showSelect = {
+    type: "html-keyboard-response",
+    trial_duration: 700,
+    choices: jsPsych.NO_KEYS,
+    stimulus: function() {
+        select = 1;
+        return trialStimTemplate
+    }
+};
+
+var showReward = {
+    type: "html-keyboard-response",
+    trial_duration: 700,
+    choices: jsPsych.NO_KEYS,
+    stimulus: function() {
+        select = 2;
+        return trialStimTemplate
+    }
+};
 
 
+//experiment.push(demographics, welcome, instructions);
 
-for (let i=0; i<5; i++) {
-    experiment.push(fixation, showTrial, showSelect);
+//for (let i=0; i<roundInfo.length; i++) {
+for (let i=0; i<2; i++) {
+    experiment.push(nxtRound)
+    // for (let j=0; j<5; j++) {
+    for (let j=0; j<roundInfo[i][2]; j++) {
+        experiment.push(fixation, showTrial, showSelect, showReward);
+    }
 }
 
 
