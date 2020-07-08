@@ -90,21 +90,16 @@ h1, h2, h3, h4, h5, h6 {
     font-size: 11pt;
 }
 
-#selection_square{
-    position: absolute;
-    height: 180px;
-    width: 180px;
-    left: 190px;
-    top: 34%;
+#blank{
     display: none;
 }
 
 
 table {
-    width: 20%;
+    width: 100px;
     float: left;
     color: black;
-    margin-right: 20%;
+    margin-right: 150px;
     text-align: center;
     border-collapse: collapse;
 }
@@ -112,56 +107,26 @@ table {
 
 
 #tr1 {
-    border: 2px solid red;
-    height: 50px;
+    border: 3px solid red;
+    height: 60px;
 }
 
 #tr2 {
-    border: 2px solid blue;
-    height: 50px;
-}
-
-#table1, th, td {
-
-    border-collapse: collapse;
-    width: 20%;
-}
-
-#table2, th, td {
-    border: 1px solid blue;
-    border-collapse: collapse;
-}
-
-
-#left_available{
-    position: absolute;
-    height: 180px;
-    width: 180px;
-    left: 190px;
-    top: 34%;
-    display: none;
-}
-
-#right_available{
-    position: absolute;
-    height: 180px;
-    width: 180px;
-    left: 190px;
-    top: 34%;
-    display: none;
+    border: 3px solid blue;
+    height: 60px;
 }
 
 
 p#left_selection_prompt {
     position: absolute;
-    top: 60%;
-    bottom: 20%;
+    top: 80%;
+    left: 17%;
     display: none;
 }
 
 p#right_selection_prompt {
     position: absolute;
-    top: 60%;
-    bottom: 20%;
+    top: 80%;
+    left: 40%;
     display: none;
 }

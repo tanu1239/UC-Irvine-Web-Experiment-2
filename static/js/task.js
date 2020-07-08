@@ -108,9 +108,11 @@ Welcome & Instruction Pages: USE IMAGES INSTEAD?
 
 
 // Global variables:
-var roundInfo = [  // roundInfo matrix specifies the horizon, info positions and bandit means for each game.
-    ["1L1","1L2","1L3","1R4","1B5"],
-    ["1L1","1L2","1R3","1L4","1B5"],
+var roundInfo = [  // roundInfo matrix specifies the low info position (table1 (1), table2 (2), or neither (3) is low info),
+// horizon (5 or 10 trials) and bandit means (for table1 and table2) for each game. The low info table always has the lower
+// mean reward.
+    [1, 5, 2, 5],
+    [2, 10, 2, 5],
 ];
 var currentRound = []; // currentRound holds the round specs during a particular round.
 var trialInfo = []; // trialInfo holds the info for all trials generated during a particular game.
@@ -124,60 +126,70 @@ var avail = [0, 0, 0, 1];
 
 /* Stimulus HTML template for the choice screen: USE TABLE FOR TRIAL INFO*/
 var trialStimTemplate =
-    "<div>" +
-    "<img src='static/images/selectSquare.png' alt='Selection square'  id='selection_square' onload='setDisplay()'> " +
-    "</div>" +
     "<table id='table1'>" +
-    "<tr>" +
+    "<tr id='tr1'>" +
     "<td> </td>" +
     "</tr>" +
     "</table>" +
     "<table id='table2'>" +
-    "<tr>" +
+    "<tr id='tr2'>" +
     "<td> </td>" +
     "</tr>" +
     "</table>" +
+    "<div>" +
+    "<img src='static/images/blank.png' alt='blank'  id='blank' onload='setDisplay()'> " +
+    "</div>" +
     "<div id='prompt'>" +
     "<p id='left_selection_prompt' style='left: 17%'> Press LEFT arrow to select. </p>" +
     "<p id='right_selection_prompt' style='left: 61%'> Press Right arrow to select. </p>" +
     "</div>";
 
 function setDisplay() {
-    if (select === 0) {
+    for (let t=0; t<numCells-1; t++) {
+        var row = document.getElementById("table1").insertRow(table1.length);
+        row.id = "tr1";
+        row.insertCell(0);
+        var row = document.getElementById("table2").insertRow(table2.length);
+        row.id = "tr2";
+        row.insertCell(0);
+    }
+    if (select === 0 || select === 1) {
         // change color of available cell(s)
-        if (numTrials<=3) {
+        if (numTrials<=4) {
             if ((currentRound[0] == 1 && avail[numTrials] == 0) || (currentRound[0] == 2 && avail[numTrials] == 1)) {
                 document.getElementById("table1").rows[trialInfo.length].cells[0].bgColor = "green";
                 document.getElementById("table2").rows[trialInfo.length].cells[0].innerHTML = "XX";
+                document.getElementById('left_selection_prompt').style.display = "inline";
             } else if ((currentRound[0] == 2 && avail[numTrials] == 1) || (currentRound[0] == 1 && avail[numTrials] == 0)) {
                 document.getElementById("table2").rows[trialInfo.length].cells[0].bgColor = "green";
                 document.getElementById("table1").rows[trialInfo.length].cells[0].innerHTML = "XX";
+                document.getElementById('right_selection_prompt').style.display = "inline";
             }
-        } else if (numTrials>3) {
+        } else if (numTrials>4) {
             document.getElementById("table1").rows[trialInfo.length].cells[0].bgColor = "green";
-            document.getElementById("table2").rows[trialInfo.length].cells[0].bgColor = "green";        }
-    } else if (select === 1) {
-        // show selection square
-        // Get coordidnates from selection side (x-axis) + y*numTrials (y-axis)
-        if (chosBandit === 37) {
-            document.getElementById('selection_square').style.left = "190px";
-            document.getElementById('selection_square').style.top = "190px"; // change to y-variable
-            document.getElementById('selection_square').style.display = "inline";
-        } else if (chosBandit === 39) {
-            document.getElementById('selection_square').style.left = "650px";
-            document.getElementById('selection_square').style.top = "190px"; // change to y-variable
-            document.getElementById('selection_square').style.display = "inline";
+            document.getElementById("table2").rows[trialInfo.length].cells[0].bgColor = "green";
+            document.getElementById('right_selection_prompt').style.display = "inline";
+            document.getElementById('left_selection_prompt').style.display = "inline";
+        }
+        if (select === 1) {
+            // show selection square
+            // Get coordidnates from selection side (x-axis) + y*numTrials (y-axis)
+            if (chosBandit === 37) {
+                document.getElementById("table1").rows[trialInfo.length].cells[0].bgColor = "yellow";
+            } else if (chosBandit === 39) {
+                document.getElementById("table2").rows[trialInfo.length].cells[0].bgColor = "yellow";
+            }
         }
     } else if (select === 2) {
     // display reward info and print table-specific txt strings reflecting XXs or $ amount in trialInfo
         if (chosBandit === 37) {
             document.getElementById("table1").rows[trialInfo.length].cells[0].innerHTML = reward;
             document.getElementById("table2").rows[trialInfo.length].cells[0].innerHTML = "XX";
-            trialInfo[numTrials].push=[reward, "XX"];
+            trialInfo[numTrials-1].push=[reward, "XX"];
         } else if (chosBandit === 39) {
             document.getElementById("table2").rows[trialInfo.length].cells[0].innerHTML = reward;
             document.getElementById("table1").rows[trialInfo.length].cells[0].innerHTML = "XX";
-            trialInfo[numTrials].push=["XX", reward];
+            trialInfo[numTrials-1].push=["XX", reward];
         }
     }
     // display previous rewards and XXs
@@ -191,14 +203,13 @@ function setDisplay() {
 function determineReward() {
     let distU;
     if (chosBandit === 37) {
-        distU = roundInfo[1];
-    } else if (chosBandit === 39) {
         distU = roundInfo[2];
+    } else if (chosBandit === 39) {
+        distU = roundInfo[3];
     }
-    let reward = 10; // draw value from normal distribution with mean U and a fixed variance.
-    return {reward};
+    reward = 10; // draw value from normal distribution with mean U and a fixed variance.
+    return reward;
 }
-
 
 var fixation = {
     type: 'html-keyboard-response',
@@ -213,19 +224,11 @@ var nxtRound = {
     choices: jsPsych.NO_KEYS,
     trial_duration: 1000,
     on_finish: function() {
-        avail = jsPsych.randomization.shuffle(avail);
+        // avail = jsPsych.randomization.shuffle(avail);
         currentRound=roundInfo.shift();
         numTrials=0;
         trialInfo=[];
-        numCells=currentRound[0];
-        for (let t=0; t<numCells; t++) {
-           var row = document.getElementById("Bandit_1").insertRow(Bandit_1.length);
-           row.id = "tr1";
-           row.insertCell(0);
-           var row = document.getElementById("Bandit_2").insertRow(Bandit_2.length);
-           row.id = "tr2";
-           row.insertCell(0);
-        }
+        numCells=currentRound[1];
     }
 };
 
@@ -233,10 +236,9 @@ var nxtRound = {
 var showTrial = {
     type: "html-keyboard-response",
     choices: [37,39],
-    data: {rewVal: null, rewCol: null},
+    data: {rewVal: null},
     stimulus: function() {
         // specify trialInfo: available slots,
-        trialInfo[numTrials].push = currentRound;
         numTrials++;
         select = 0;
         return trialStimTemplate
@@ -250,7 +252,7 @@ var showTrial = {
 
 var showSelect = {
     type: "html-keyboard-response",
-    trial_duration: 700,
+    trial_duration: 200,
     choices: jsPsych.NO_KEYS,
     stimulus: function() {
         select = 1;
@@ -260,7 +262,7 @@ var showSelect = {
 
 var showReward = {
     type: "html-keyboard-response",
-    trial_duration: 700,
+    trial_duration: 1000,
     choices: jsPsych.NO_KEYS,
     stimulus: function() {
         select = 2;
@@ -269,13 +271,13 @@ var showReward = {
 };
 
 
-//experiment.push(demographics, welcome, instructions);
+//experiment.push(demographics, instructions);
 
 //for (let i=0; i<roundInfo.length; i++) {
 for (let i=0; i<2; i++) {
     experiment.push(nxtRound)
     // for (let j=0; j<5; j++) {
-    for (let j=0; j<roundInfo[i][2]; j++) {
+    for (let j=0; j<roundInfo[i][1]; j++) {
         experiment.push(fixation, showTrial, showSelect, showReward);
     }
 }

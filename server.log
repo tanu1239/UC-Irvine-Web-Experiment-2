@@ -5207,3 +5207,502 @@ jinja2.exceptions.TemplateNotFound: demographics_page.php
 [2020-06-30 20:08:27 -0700] [94721] [CRITICAL] WORKER TIMEOUT (pid:33404)
 [2020-06-30 20:08:27 -0700] [94721] [CRITICAL] WORKER TIMEOUT (pid:33405)
 [2020-06-30 20:08:27 -0700] [94721] [CRITICAL] WORKER TIMEOUT (pid:33406)
+2020-07-07 16:22:26,529 Exception on /exp [GET]
+Traceback (most recent call last):
+  File "/usr/local/lib/python3.7/site-packages/flask/app.py", line 2317, in wsgi_app
+    response = self.full_dispatch_request()
+  File "/usr/local/lib/python3.7/site-packages/flask/app.py", line 1840, in full_dispatch_request
+    rv = self.handle_user_exception(e)
+  File "/usr/local/lib/python3.7/site-packages/flask/app.py", line 1743, in handle_user_exception
+    reraise(exc_type, exc_value, tb)
+  File "/usr/local/lib/python3.7/site-packages/flask/_compat.py", line 36, in reraise
+    raise value
+  File "/usr/local/lib/python3.7/site-packages/flask/app.py", line 1838, in full_dispatch_request
+    rv = self.dispatch_request()
+  File "/usr/local/lib/python3.7/site-packages/flask/app.py", line 1824, in dispatch_request
+    return self.view_functions[rule.endpoint](**req.view_args)
+  File "/usr/local/lib/python3.7/site-packages/psiturk/user_utils.py", line 23, in new_func
+    resp = make_response(func(*args, **kwargs))
+  File "/usr/local/lib/python3.7/site-packages/psiturk/experiment.py", line 512, in start_exp
+    'HIT Configuration', 'contact_email_on_error')
+  File "/usr/local/lib/python3.7/site-packages/flask/templating.py", line 134, in render_template
+    return _render(ctx.app.jinja_env.get_or_select_template(template_name_or_list),
+  File "/usr/local/lib/python3.7/site-packages/jinja2/environment.py", line 930, in get_or_select_template
+    return self.get_template(template_name_or_list, parent, globals)
+  File "/usr/local/lib/python3.7/site-packages/jinja2/environment.py", line 883, in get_template
+    return self._load_template(name, self.make_globals(globals))
+  File "/usr/local/lib/python3.7/site-packages/jinja2/environment.py", line 857, in _load_template
+    template = self.loader.load(self, name, globals)
+  File "/usr/local/lib/python3.7/site-packages/jinja2/loaders.py", line 115, in load
+    source, filename, uptodate = self.get_source(environment, name)
+  File "/usr/local/lib/python3.7/site-packages/flask/templating.py", line 58, in get_source
+    return self._get_source_fast(environment, template)
+  File "/usr/local/lib/python3.7/site-packages/flask/templating.py", line 86, in _get_source_fast
+    raise TemplateNotFound(template)
+jinja2.exceptions.TemplateNotFound: exp.html
+2020-07-07 16:24:56,933 Exception on /exp [GET]
+Traceback (most recent call last):
+  File "/usr/local/lib/python3.7/site-packages/flask/app.py", line 2317, in wsgi_app
+    response = self.full_dispatch_request()
+  File "/usr/local/lib/python3.7/site-packages/flask/app.py", line 1840, in full_dispatch_request
+    rv = self.handle_user_exception(e)
+  File "/usr/local/lib/python3.7/site-packages/flask/app.py", line 1743, in handle_user_exception
+    reraise(exc_type, exc_value, tb)
+  File "/usr/local/lib/python3.7/site-packages/flask/_compat.py", line 36, in reraise
+    raise value
+  File "/usr/local/lib/python3.7/site-packages/flask/app.py", line 1838, in full_dispatch_request
+    rv = self.dispatch_request()
+  File "/usr/local/lib/python3.7/site-packages/flask/app.py", line 1824, in dispatch_request
+    return self.view_functions[rule.endpoint](**req.view_args)
+  File "/usr/local/lib/python3.7/site-packages/psiturk/user_utils.py", line 23, in new_func
+    resp = make_response(func(*args, **kwargs))
+  File "/usr/local/lib/python3.7/site-packages/psiturk/experiment.py", line 512, in start_exp
+    'HIT Configuration', 'contact_email_on_error')
+  File "/usr/local/lib/python3.7/site-packages/flask/templating.py", line 134, in render_template
+    return _render(ctx.app.jinja_env.get_or_select_template(template_name_or_list),
+  File "/usr/local/lib/python3.7/site-packages/jinja2/environment.py", line 930, in get_or_select_template
+    return self.get_template(template_name_or_list, parent, globals)
+  File "/usr/local/lib/python3.7/site-packages/jinja2/environment.py", line 883, in get_template
+    return self._load_template(name, self.make_globals(globals))
+  File "/usr/local/lib/python3.7/site-packages/jinja2/environment.py", line 857, in _load_template
+    template = self.loader.load(self, name, globals)
+  File "/usr/local/lib/python3.7/site-packages/jinja2/loaders.py", line 115, in load
+    source, filename, uptodate = self.get_source(environment, name)
+  File "/usr/local/lib/python3.7/site-packages/flask/templating.py", line 58, in get_source
+    return self._get_source_fast(environment, template)
+  File "/usr/local/lib/python3.7/site-packages/flask/templating.py", line 86, in _get_source_fast
+    raise TemplateNotFound(template)
+jinja2.exceptions.TemplateNotFound: exp.html
+2020-07-07 16:26:49,332 Exception on /exp [GET]
+Traceback (most recent call last):
+  File "/usr/local/lib/python3.7/site-packages/flask/app.py", line 2317, in wsgi_app
+    response = self.full_dispatch_request()
+  File "/usr/local/lib/python3.7/site-packages/flask/app.py", line 1840, in full_dispatch_request
+    rv = self.handle_user_exception(e)
+  File "/usr/local/lib/python3.7/site-packages/flask/app.py", line 1743, in handle_user_exception
+    reraise(exc_type, exc_value, tb)
+  File "/usr/local/lib/python3.7/site-packages/flask/_compat.py", line 36, in reraise
+    raise value
+  File "/usr/local/lib/python3.7/site-packages/flask/app.py", line 1838, in full_dispatch_request
+    rv = self.dispatch_request()
+  File "/usr/local/lib/python3.7/site-packages/flask/app.py", line 1824, in dispatch_request
+    return self.view_functions[rule.endpoint](**req.view_args)
+  File "/usr/local/lib/python3.7/site-packages/psiturk/user_utils.py", line 23, in new_func
+    resp = make_response(func(*args, **kwargs))
+  File "/usr/local/lib/python3.7/site-packages/psiturk/experiment.py", line 512, in start_exp
+    'HIT Configuration', 'contact_email_on_error')
+  File "/usr/local/lib/python3.7/site-packages/flask/templating.py", line 134, in render_template
+    return _render(ctx.app.jinja_env.get_or_select_template(template_name_or_list),
+  File "/usr/local/lib/python3.7/site-packages/jinja2/environment.py", line 930, in get_or_select_template
+    return self.get_template(template_name_or_list, parent, globals)
+  File "/usr/local/lib/python3.7/site-packages/jinja2/environment.py", line 883, in get_template
+    return self._load_template(name, self.make_globals(globals))
+  File "/usr/local/lib/python3.7/site-packages/jinja2/environment.py", line 857, in _load_template
+    template = self.loader.load(self, name, globals)
+  File "/usr/local/lib/python3.7/site-packages/jinja2/loaders.py", line 115, in load
+    source, filename, uptodate = self.get_source(environment, name)
+  File "/usr/local/lib/python3.7/site-packages/flask/templating.py", line 58, in get_source
+    return self._get_source_fast(environment, template)
+  File "/usr/local/lib/python3.7/site-packages/flask/templating.py", line 86, in _get_source_fast
+    raise TemplateNotFound(template)
+jinja2.exceptions.TemplateNotFound: exp.html
+2020-07-07 16:33:00,576 Exception on /exp [GET]
+Traceback (most recent call last):
+  File "/usr/local/lib/python3.7/site-packages/flask/app.py", line 2317, in wsgi_app
+    response = self.full_dispatch_request()
+  File "/usr/local/lib/python3.7/site-packages/flask/app.py", line 1840, in full_dispatch_request
+    rv = self.handle_user_exception(e)
+  File "/usr/local/lib/python3.7/site-packages/flask/app.py", line 1743, in handle_user_exception
+    reraise(exc_type, exc_value, tb)
+  File "/usr/local/lib/python3.7/site-packages/flask/_compat.py", line 36, in reraise
+    raise value
+  File "/usr/local/lib/python3.7/site-packages/flask/app.py", line 1838, in full_dispatch_request
+    rv = self.dispatch_request()
+  File "/usr/local/lib/python3.7/site-packages/flask/app.py", line 1824, in dispatch_request
+    return self.view_functions[rule.endpoint](**req.view_args)
+  File "/usr/local/lib/python3.7/site-packages/psiturk/user_utils.py", line 23, in new_func
+    resp = make_response(func(*args, **kwargs))
+  File "/usr/local/lib/python3.7/site-packages/psiturk/experiment.py", line 512, in start_exp
+    'HIT Configuration', 'contact_email_on_error')
+  File "/usr/local/lib/python3.7/site-packages/flask/templating.py", line 134, in render_template
+    return _render(ctx.app.jinja_env.get_or_select_template(template_name_or_list),
+  File "/usr/local/lib/python3.7/site-packages/jinja2/environment.py", line 930, in get_or_select_template
+    return self.get_template(template_name_or_list, parent, globals)
+  File "/usr/local/lib/python3.7/site-packages/jinja2/environment.py", line 883, in get_template
+    return self._load_template(name, self.make_globals(globals))
+  File "/usr/local/lib/python3.7/site-packages/jinja2/environment.py", line 857, in _load_template
+    template = self.loader.load(self, name, globals)
+  File "/usr/local/lib/python3.7/site-packages/jinja2/loaders.py", line 115, in load
+    source, filename, uptodate = self.get_source(environment, name)
+  File "/usr/local/lib/python3.7/site-packages/flask/templating.py", line 58, in get_source
+    return self._get_source_fast(environment, template)
+  File "/usr/local/lib/python3.7/site-packages/flask/templating.py", line 86, in _get_source_fast
+    raise TemplateNotFound(template)
+jinja2.exceptions.TemplateNotFound: exp.html
+[2020-07-07 18:12:09 -0700] [2457] [CRITICAL] WORKER TIMEOUT (pid:2460)
+[2020-07-07 18:12:09 -0700] [2457] [CRITICAL] WORKER TIMEOUT (pid:2461)
+[2020-07-07 18:12:09 -0700] [2457] [CRITICAL] WORKER TIMEOUT (pid:2462)
+[2020-07-07 18:12:09 -0700] [2457] [CRITICAL] WORKER TIMEOUT (pid:2464)
+[2020-07-07 18:12:09 -0700] [2457] [CRITICAL] WORKER TIMEOUT (pid:2466)
+[2020-07-07 18:12:09 -0700] [2457] [CRITICAL] WORKER TIMEOUT (pid:2467)
+[2020-07-07 18:12:09 -0700] [2457] [CRITICAL] WORKER TIMEOUT (pid:2468)
+[2020-07-07 18:12:09 -0700] [2457] [CRITICAL] WORKER TIMEOUT (pid:2469)
+[2020-07-07 18:12:09 -0700] [2457] [CRITICAL] WORKER TIMEOUT (pid:2470)
+[2020-07-07 18:12:09 -0700] [2457] [CRITICAL] WORKER TIMEOUT (pid:2471)
+[2020-07-07 18:12:09 -0700] [2457] [CRITICAL] WORKER TIMEOUT (pid:2472)
+[2020-07-07 18:12:09 -0700] [2457] [CRITICAL] WORKER TIMEOUT (pid:2473)
+[2020-07-07 18:12:09 -0700] [2457] [CRITICAL] WORKER TIMEOUT (pid:2474)
+[2020-07-07 18:12:09 -0700] [2457] [CRITICAL] WORKER TIMEOUT (pid:2475)
+[2020-07-07 18:12:09 -0700] [2457] [CRITICAL] WORKER TIMEOUT (pid:2476)
+[2020-07-07 18:12:09 -0700] [2457] [CRITICAL] WORKER TIMEOUT (pid:2477)
+[2020-07-07 18:12:09 -0700] [2457] [CRITICAL] WORKER TIMEOUT (pid:2478)
+2020-07-07 18:19:30,019 Exception on /exp [GET]
+Traceback (most recent call last):
+  File "/usr/local/lib/python3.7/site-packages/flask/app.py", line 2317, in wsgi_app
+    response = self.full_dispatch_request()
+  File "/usr/local/lib/python3.7/site-packages/flask/app.py", line 1840, in full_dispatch_request
+    rv = self.handle_user_exception(e)
+  File "/usr/local/lib/python3.7/site-packages/flask/app.py", line 1743, in handle_user_exception
+    reraise(exc_type, exc_value, tb)
+  File "/usr/local/lib/python3.7/site-packages/flask/_compat.py", line 36, in reraise
+    raise value
+  File "/usr/local/lib/python3.7/site-packages/flask/app.py", line 1838, in full_dispatch_request
+    rv = self.dispatch_request()
+  File "/usr/local/lib/python3.7/site-packages/flask/app.py", line 1824, in dispatch_request
+    return self.view_functions[rule.endpoint](**req.view_args)
+  File "/usr/local/lib/python3.7/site-packages/psiturk/user_utils.py", line 23, in new_func
+    resp = make_response(func(*args, **kwargs))
+  File "/usr/local/lib/python3.7/site-packages/psiturk/experiment.py", line 512, in start_exp
+    'HIT Configuration', 'contact_email_on_error')
+  File "/usr/local/lib/python3.7/site-packages/flask/templating.py", line 134, in render_template
+    return _render(ctx.app.jinja_env.get_or_select_template(template_name_or_list),
+  File "/usr/local/lib/python3.7/site-packages/jinja2/environment.py", line 930, in get_or_select_template
+    return self.get_template(template_name_or_list, parent, globals)
+  File "/usr/local/lib/python3.7/site-packages/jinja2/environment.py", line 883, in get_template
+    return self._load_template(name, self.make_globals(globals))
+  File "/usr/local/lib/python3.7/site-packages/jinja2/environment.py", line 857, in _load_template
+    template = self.loader.load(self, name, globals)
+  File "/usr/local/lib/python3.7/site-packages/jinja2/loaders.py", line 115, in load
+    source, filename, uptodate = self.get_source(environment, name)
+  File "/usr/local/lib/python3.7/site-packages/flask/templating.py", line 58, in get_source
+    return self._get_source_fast(environment, template)
+  File "/usr/local/lib/python3.7/site-packages/flask/templating.py", line 86, in _get_source_fast
+    raise TemplateNotFound(template)
+jinja2.exceptions.TemplateNotFound: exp.html
+2020-07-07 18:30:52,937 Exception on /exp [GET]
+Traceback (most recent call last):
+  File "/usr/local/lib/python3.7/site-packages/flask/app.py", line 2317, in wsgi_app
+    response = self.full_dispatch_request()
+  File "/usr/local/lib/python3.7/site-packages/flask/app.py", line 1840, in full_dispatch_request
+    rv = self.handle_user_exception(e)
+  File "/usr/local/lib/python3.7/site-packages/flask/app.py", line 1743, in handle_user_exception
+    reraise(exc_type, exc_value, tb)
+  File "/usr/local/lib/python3.7/site-packages/flask/_compat.py", line 36, in reraise
+    raise value
+  File "/usr/local/lib/python3.7/site-packages/flask/app.py", line 1838, in full_dispatch_request
+    rv = self.dispatch_request()
+  File "/usr/local/lib/python3.7/site-packages/flask/app.py", line 1824, in dispatch_request
+    return self.view_functions[rule.endpoint](**req.view_args)
+  File "/usr/local/lib/python3.7/site-packages/psiturk/user_utils.py", line 23, in new_func
+    resp = make_response(func(*args, **kwargs))
+  File "/usr/local/lib/python3.7/site-packages/psiturk/experiment.py", line 512, in start_exp
+    'HIT Configuration', 'contact_email_on_error')
+  File "/usr/local/lib/python3.7/site-packages/flask/templating.py", line 134, in render_template
+    return _render(ctx.app.jinja_env.get_or_select_template(template_name_or_list),
+  File "/usr/local/lib/python3.7/site-packages/jinja2/environment.py", line 930, in get_or_select_template
+    return self.get_template(template_name_or_list, parent, globals)
+  File "/usr/local/lib/python3.7/site-packages/jinja2/environment.py", line 883, in get_template
+    return self._load_template(name, self.make_globals(globals))
+  File "/usr/local/lib/python3.7/site-packages/jinja2/environment.py", line 857, in _load_template
+    template = self.loader.load(self, name, globals)
+  File "/usr/local/lib/python3.7/site-packages/jinja2/loaders.py", line 115, in load
+    source, filename, uptodate = self.get_source(environment, name)
+  File "/usr/local/lib/python3.7/site-packages/flask/templating.py", line 58, in get_source
+    return self._get_source_fast(environment, template)
+  File "/usr/local/lib/python3.7/site-packages/flask/templating.py", line 86, in _get_source_fast
+    raise TemplateNotFound(template)
+jinja2.exceptions.TemplateNotFound: exp.html
+2020-07-07 18:32:27,964 Exception on /exp [GET]
+Traceback (most recent call last):
+  File "/usr/local/lib/python3.7/site-packages/flask/app.py", line 2317, in wsgi_app
+    response = self.full_dispatch_request()
+  File "/usr/local/lib/python3.7/site-packages/flask/app.py", line 1840, in full_dispatch_request
+    rv = self.handle_user_exception(e)
+  File "/usr/local/lib/python3.7/site-packages/flask/app.py", line 1743, in handle_user_exception
+    reraise(exc_type, exc_value, tb)
+  File "/usr/local/lib/python3.7/site-packages/flask/_compat.py", line 36, in reraise
+    raise value
+  File "/usr/local/lib/python3.7/site-packages/flask/app.py", line 1838, in full_dispatch_request
+    rv = self.dispatch_request()
+  File "/usr/local/lib/python3.7/site-packages/flask/app.py", line 1824, in dispatch_request
+    return self.view_functions[rule.endpoint](**req.view_args)
+  File "/usr/local/lib/python3.7/site-packages/psiturk/user_utils.py", line 23, in new_func
+    resp = make_response(func(*args, **kwargs))
+  File "/usr/local/lib/python3.7/site-packages/psiturk/experiment.py", line 512, in start_exp
+    'HIT Configuration', 'contact_email_on_error')
+  File "/usr/local/lib/python3.7/site-packages/flask/templating.py", line 134, in render_template
+    return _render(ctx.app.jinja_env.get_or_select_template(template_name_or_list),
+  File "/usr/local/lib/python3.7/site-packages/jinja2/environment.py", line 930, in get_or_select_template
+    return self.get_template(template_name_or_list, parent, globals)
+  File "/usr/local/lib/python3.7/site-packages/jinja2/environment.py", line 883, in get_template
+    return self._load_template(name, self.make_globals(globals))
+  File "/usr/local/lib/python3.7/site-packages/jinja2/environment.py", line 857, in _load_template
+    template = self.loader.load(self, name, globals)
+  File "/usr/local/lib/python3.7/site-packages/jinja2/loaders.py", line 115, in load
+    source, filename, uptodate = self.get_source(environment, name)
+  File "/usr/local/lib/python3.7/site-packages/flask/templating.py", line 58, in get_source
+    return self._get_source_fast(environment, template)
+  File "/usr/local/lib/python3.7/site-packages/flask/templating.py", line 86, in _get_source_fast
+    raise TemplateNotFound(template)
+jinja2.exceptions.TemplateNotFound: exp.html
+2020-07-07 18:36:18,065 Exception on /exp [GET]
+Traceback (most recent call last):
+  File "/usr/local/lib/python3.7/site-packages/flask/app.py", line 2317, in wsgi_app
+    response = self.full_dispatch_request()
+  File "/usr/local/lib/python3.7/site-packages/flask/app.py", line 1840, in full_dispatch_request
+    rv = self.handle_user_exception(e)
+  File "/usr/local/lib/python3.7/site-packages/flask/app.py", line 1743, in handle_user_exception
+    reraise(exc_type, exc_value, tb)
+  File "/usr/local/lib/python3.7/site-packages/flask/_compat.py", line 36, in reraise
+    raise value
+  File "/usr/local/lib/python3.7/site-packages/flask/app.py", line 1838, in full_dispatch_request
+    rv = self.dispatch_request()
+  File "/usr/local/lib/python3.7/site-packages/flask/app.py", line 1824, in dispatch_request
+    return self.view_functions[rule.endpoint](**req.view_args)
+  File "/usr/local/lib/python3.7/site-packages/psiturk/user_utils.py", line 23, in new_func
+    resp = make_response(func(*args, **kwargs))
+  File "/usr/local/lib/python3.7/site-packages/psiturk/experiment.py", line 512, in start_exp
+    'HIT Configuration', 'contact_email_on_error')
+  File "/usr/local/lib/python3.7/site-packages/flask/templating.py", line 134, in render_template
+    return _render(ctx.app.jinja_env.get_or_select_template(template_name_or_list),
+  File "/usr/local/lib/python3.7/site-packages/jinja2/environment.py", line 930, in get_or_select_template
+    return self.get_template(template_name_or_list, parent, globals)
+  File "/usr/local/lib/python3.7/site-packages/jinja2/environment.py", line 883, in get_template
+    return self._load_template(name, self.make_globals(globals))
+  File "/usr/local/lib/python3.7/site-packages/jinja2/environment.py", line 857, in _load_template
+    template = self.loader.load(self, name, globals)
+  File "/usr/local/lib/python3.7/site-packages/jinja2/loaders.py", line 115, in load
+    source, filename, uptodate = self.get_source(environment, name)
+  File "/usr/local/lib/python3.7/site-packages/flask/templating.py", line 58, in get_source
+    return self._get_source_fast(environment, template)
+  File "/usr/local/lib/python3.7/site-packages/flask/templating.py", line 86, in _get_source_fast
+    raise TemplateNotFound(template)
+jinja2.exceptions.TemplateNotFound: exp.html
+2020-07-07 18:37:19,343 Exception on /exp [GET]
+Traceback (most recent call last):
+  File "/usr/local/lib/python3.7/site-packages/flask/app.py", line 2317, in wsgi_app
+    response = self.full_dispatch_request()
+  File "/usr/local/lib/python3.7/site-packages/flask/app.py", line 1840, in full_dispatch_request
+    rv = self.handle_user_exception(e)
+  File "/usr/local/lib/python3.7/site-packages/flask/app.py", line 1743, in handle_user_exception
+    reraise(exc_type, exc_value, tb)
+  File "/usr/local/lib/python3.7/site-packages/flask/_compat.py", line 36, in reraise
+    raise value
+  File "/usr/local/lib/python3.7/site-packages/flask/app.py", line 1838, in full_dispatch_request
+    rv = self.dispatch_request()
+  File "/usr/local/lib/python3.7/site-packages/flask/app.py", line 1824, in dispatch_request
+    return self.view_functions[rule.endpoint](**req.view_args)
+  File "/usr/local/lib/python3.7/site-packages/psiturk/user_utils.py", line 23, in new_func
+    resp = make_response(func(*args, **kwargs))
+  File "/usr/local/lib/python3.7/site-packages/psiturk/experiment.py", line 512, in start_exp
+    'HIT Configuration', 'contact_email_on_error')
+  File "/usr/local/lib/python3.7/site-packages/flask/templating.py", line 134, in render_template
+    return _render(ctx.app.jinja_env.get_or_select_template(template_name_or_list),
+  File "/usr/local/lib/python3.7/site-packages/jinja2/environment.py", line 930, in get_or_select_template
+    return self.get_template(template_name_or_list, parent, globals)
+  File "/usr/local/lib/python3.7/site-packages/jinja2/environment.py", line 883, in get_template
+    return self._load_template(name, self.make_globals(globals))
+  File "/usr/local/lib/python3.7/site-packages/jinja2/environment.py", line 857, in _load_template
+    template = self.loader.load(self, name, globals)
+  File "/usr/local/lib/python3.7/site-packages/jinja2/loaders.py", line 115, in load
+    source, filename, uptodate = self.get_source(environment, name)
+  File "/usr/local/lib/python3.7/site-packages/flask/templating.py", line 58, in get_source
+    return self._get_source_fast(environment, template)
+  File "/usr/local/lib/python3.7/site-packages/flask/templating.py", line 86, in _get_source_fast
+    raise TemplateNotFound(template)
+jinja2.exceptions.TemplateNotFound: exp.html
+2020-07-07 18:38:27,855 Exception on /exp [GET]
+Traceback (most recent call last):
+  File "/usr/local/lib/python3.7/site-packages/flask/app.py", line 2317, in wsgi_app
+    response = self.full_dispatch_request()
+  File "/usr/local/lib/python3.7/site-packages/flask/app.py", line 1840, in full_dispatch_request
+    rv = self.handle_user_exception(e)
+  File "/usr/local/lib/python3.7/site-packages/flask/app.py", line 1743, in handle_user_exception
+    reraise(exc_type, exc_value, tb)
+  File "/usr/local/lib/python3.7/site-packages/flask/_compat.py", line 36, in reraise
+    raise value
+  File "/usr/local/lib/python3.7/site-packages/flask/app.py", line 1838, in full_dispatch_request
+    rv = self.dispatch_request()
+  File "/usr/local/lib/python3.7/site-packages/flask/app.py", line 1824, in dispatch_request
+    return self.view_functions[rule.endpoint](**req.view_args)
+  File "/usr/local/lib/python3.7/site-packages/psiturk/user_utils.py", line 23, in new_func
+    resp = make_response(func(*args, **kwargs))
+  File "/usr/local/lib/python3.7/site-packages/psiturk/experiment.py", line 512, in start_exp
+    'HIT Configuration', 'contact_email_on_error')
+  File "/usr/local/lib/python3.7/site-packages/flask/templating.py", line 134, in render_template
+    return _render(ctx.app.jinja_env.get_or_select_template(template_name_or_list),
+  File "/usr/local/lib/python3.7/site-packages/jinja2/environment.py", line 930, in get_or_select_template
+    return self.get_template(template_name_or_list, parent, globals)
+  File "/usr/local/lib/python3.7/site-packages/jinja2/environment.py", line 883, in get_template
+    return self._load_template(name, self.make_globals(globals))
+  File "/usr/local/lib/python3.7/site-packages/jinja2/environment.py", line 857, in _load_template
+    template = self.loader.load(self, name, globals)
+  File "/usr/local/lib/python3.7/site-packages/jinja2/loaders.py", line 115, in load
+    source, filename, uptodate = self.get_source(environment, name)
+  File "/usr/local/lib/python3.7/site-packages/flask/templating.py", line 58, in get_source
+    return self._get_source_fast(environment, template)
+  File "/usr/local/lib/python3.7/site-packages/flask/templating.py", line 86, in _get_source_fast
+    raise TemplateNotFound(template)
+jinja2.exceptions.TemplateNotFound: exp.html
+2020-07-07 18:39:05,683 Exception on /exp [GET]
+Traceback (most recent call last):
+  File "/usr/local/lib/python3.7/site-packages/flask/app.py", line 2317, in wsgi_app
+    response = self.full_dispatch_request()
+  File "/usr/local/lib/python3.7/site-packages/flask/app.py", line 1840, in full_dispatch_request
+    rv = self.handle_user_exception(e)
+  File "/usr/local/lib/python3.7/site-packages/flask/app.py", line 1743, in handle_user_exception
+    reraise(exc_type, exc_value, tb)
+  File "/usr/local/lib/python3.7/site-packages/flask/_compat.py", line 36, in reraise
+    raise value
+  File "/usr/local/lib/python3.7/site-packages/flask/app.py", line 1838, in full_dispatch_request
+    rv = self.dispatch_request()
+  File "/usr/local/lib/python3.7/site-packages/flask/app.py", line 1824, in dispatch_request
+    return self.view_functions[rule.endpoint](**req.view_args)
+  File "/usr/local/lib/python3.7/site-packages/psiturk/user_utils.py", line 23, in new_func
+    resp = make_response(func(*args, **kwargs))
+  File "/usr/local/lib/python3.7/site-packages/psiturk/experiment.py", line 512, in start_exp
+    'HIT Configuration', 'contact_email_on_error')
+  File "/usr/local/lib/python3.7/site-packages/flask/templating.py", line 134, in render_template
+    return _render(ctx.app.jinja_env.get_or_select_template(template_name_or_list),
+  File "/usr/local/lib/python3.7/site-packages/jinja2/environment.py", line 930, in get_or_select_template
+    return self.get_template(template_name_or_list, parent, globals)
+  File "/usr/local/lib/python3.7/site-packages/jinja2/environment.py", line 883, in get_template
+    return self._load_template(name, self.make_globals(globals))
+  File "/usr/local/lib/python3.7/site-packages/jinja2/environment.py", line 857, in _load_template
+    template = self.loader.load(self, name, globals)
+  File "/usr/local/lib/python3.7/site-packages/jinja2/loaders.py", line 115, in load
+    source, filename, uptodate = self.get_source(environment, name)
+  File "/usr/local/lib/python3.7/site-packages/flask/templating.py", line 58, in get_source
+    return self._get_source_fast(environment, template)
+  File "/usr/local/lib/python3.7/site-packages/flask/templating.py", line 86, in _get_source_fast
+    raise TemplateNotFound(template)
+jinja2.exceptions.TemplateNotFound: exp.html
+[2020-07-07 22:28:35 -0700] [3245] [CRITICAL] WORKER TIMEOUT (pid:3248)
+[2020-07-07 22:28:35 -0700] [3245] [CRITICAL] WORKER TIMEOUT (pid:3249)
+[2020-07-07 22:28:35 -0700] [3245] [CRITICAL] WORKER TIMEOUT (pid:3250)
+[2020-07-07 22:28:35 -0700] [3245] [CRITICAL] WORKER TIMEOUT (pid:3253)
+[2020-07-07 22:28:35 -0700] [3245] [CRITICAL] WORKER TIMEOUT (pid:3254)
+[2020-07-07 22:28:35 -0700] [3245] [CRITICAL] WORKER TIMEOUT (pid:3255)
+[2020-07-07 22:28:35 -0700] [3245] [CRITICAL] WORKER TIMEOUT (pid:3256)
+[2020-07-07 22:28:35 -0700] [3245] [CRITICAL] WORKER TIMEOUT (pid:3257)
+[2020-07-07 22:28:35 -0700] [3245] [CRITICAL] WORKER TIMEOUT (pid:3258)
+[2020-07-07 22:28:35 -0700] [3245] [CRITICAL] WORKER TIMEOUT (pid:3259)
+[2020-07-07 22:28:35 -0700] [3245] [CRITICAL] WORKER TIMEOUT (pid:3260)
+[2020-07-07 22:28:35 -0700] [3245] [CRITICAL] WORKER TIMEOUT (pid:3261)
+[2020-07-07 22:28:35 -0700] [3245] [CRITICAL] WORKER TIMEOUT (pid:3262)
+[2020-07-07 22:28:35 -0700] [3245] [CRITICAL] WORKER TIMEOUT (pid:3263)
+[2020-07-07 22:28:35 -0700] [3245] [CRITICAL] WORKER TIMEOUT (pid:3264)
+[2020-07-07 22:28:35 -0700] [3245] [CRITICAL] WORKER TIMEOUT (pid:3265)
+[2020-07-07 22:28:35 -0700] [3245] [CRITICAL] WORKER TIMEOUT (pid:3266)
+[2020-07-07 23:04:11 -0700] [3245] [CRITICAL] WORKER TIMEOUT (pid:4615)
+[2020-07-07 23:04:11 -0700] [3245] [CRITICAL] WORKER TIMEOUT (pid:4616)
+[2020-07-07 23:04:11 -0700] [3245] [CRITICAL] WORKER TIMEOUT (pid:4617)
+[2020-07-07 23:04:11 -0700] [3245] [CRITICAL] WORKER TIMEOUT (pid:4618)
+[2020-07-07 23:04:11 -0700] [3245] [CRITICAL] WORKER TIMEOUT (pid:4620)
+[2020-07-07 23:04:11 -0700] [3245] [CRITICAL] WORKER TIMEOUT (pid:4621)
+[2020-07-07 23:04:11 -0700] [3245] [CRITICAL] WORKER TIMEOUT (pid:4622)
+[2020-07-07 23:04:11 -0700] [3245] [CRITICAL] WORKER TIMEOUT (pid:4623)
+[2020-07-07 23:04:11 -0700] [3245] [CRITICAL] WORKER TIMEOUT (pid:4624)
+[2020-07-07 23:04:11 -0700] [3245] [CRITICAL] WORKER TIMEOUT (pid:4625)
+[2020-07-07 23:04:11 -0700] [3245] [CRITICAL] WORKER TIMEOUT (pid:4626)
+[2020-07-07 23:04:11 -0700] [3245] [CRITICAL] WORKER TIMEOUT (pid:4627)
+[2020-07-07 23:04:11 -0700] [3245] [CRITICAL] WORKER TIMEOUT (pid:4628)
+[2020-07-07 23:04:11 -0700] [3245] [CRITICAL] WORKER TIMEOUT (pid:4629)
+[2020-07-07 23:04:11 -0700] [3245] [CRITICAL] WORKER TIMEOUT (pid:4630)
+[2020-07-07 23:04:11 -0700] [3245] [CRITICAL] WORKER TIMEOUT (pid:4631)
+[2020-07-07 23:04:11 -0700] [3245] [CRITICAL] WORKER TIMEOUT (pid:4632)
+[2020-07-08 00:55:15 -0700] [3245] [CRITICAL] WORKER TIMEOUT (pid:4643)
+[2020-07-08 00:55:15 -0700] [3245] [CRITICAL] WORKER TIMEOUT (pid:4644)
+[2020-07-08 00:55:15 -0700] [3245] [CRITICAL] WORKER TIMEOUT (pid:4645)
+[2020-07-08 00:55:15 -0700] [3245] [CRITICAL] WORKER TIMEOUT (pid:4646)
+[2020-07-08 00:55:15 -0700] [3245] [CRITICAL] WORKER TIMEOUT (pid:4647)
+[2020-07-08 00:55:15 -0700] [3245] [CRITICAL] WORKER TIMEOUT (pid:4648)
+[2020-07-08 00:55:15 -0700] [3245] [CRITICAL] WORKER TIMEOUT (pid:4649)
+[2020-07-08 00:55:15 -0700] [3245] [CRITICAL] WORKER TIMEOUT (pid:4650)
+[2020-07-08 00:55:15 -0700] [3245] [CRITICAL] WORKER TIMEOUT (pid:4651)
+[2020-07-08 00:55:15 -0700] [3245] [CRITICAL] WORKER TIMEOUT (pid:4652)
+[2020-07-08 00:55:15 -0700] [3245] [CRITICAL] WORKER TIMEOUT (pid:4653)
+[2020-07-08 00:55:15 -0700] [3245] [CRITICAL] WORKER TIMEOUT (pid:4654)
+[2020-07-08 00:55:15 -0700] [3245] [CRITICAL] WORKER TIMEOUT (pid:4655)
+[2020-07-08 00:55:15 -0700] [3245] [CRITICAL] WORKER TIMEOUT (pid:4656)
+[2020-07-08 00:55:15 -0700] [3245] [CRITICAL] WORKER TIMEOUT (pid:4657)
+[2020-07-08 00:55:15 -0700] [3245] [CRITICAL] WORKER TIMEOUT (pid:4658)
+[2020-07-08 00:55:15 -0700] [3245] [CRITICAL] WORKER TIMEOUT (pid:4659)
+[2020-07-08 02:46:20 -0700] [3245] [CRITICAL] WORKER TIMEOUT (pid:4740)
+[2020-07-08 02:46:20 -0700] [3245] [CRITICAL] WORKER TIMEOUT (pid:4741)
+[2020-07-08 02:46:20 -0700] [3245] [CRITICAL] WORKER TIMEOUT (pid:4742)
+[2020-07-08 02:46:20 -0700] [3245] [CRITICAL] WORKER TIMEOUT (pid:4743)
+[2020-07-08 02:46:20 -0700] [3245] [CRITICAL] WORKER TIMEOUT (pid:4744)
+[2020-07-08 02:46:20 -0700] [3245] [CRITICAL] WORKER TIMEOUT (pid:4745)
+[2020-07-08 02:46:20 -0700] [3245] [CRITICAL] WORKER TIMEOUT (pid:4746)
+[2020-07-08 02:46:20 -0700] [3245] [CRITICAL] WORKER TIMEOUT (pid:4747)
+[2020-07-08 02:46:20 -0700] [3245] [CRITICAL] WORKER TIMEOUT (pid:4748)
+[2020-07-08 02:46:20 -0700] [3245] [CRITICAL] WORKER TIMEOUT (pid:4749)
+[2020-07-08 02:46:20 -0700] [3245] [CRITICAL] WORKER TIMEOUT (pid:4750)
+[2020-07-08 02:46:20 -0700] [3245] [CRITICAL] WORKER TIMEOUT (pid:4751)
+[2020-07-08 02:46:20 -0700] [3245] [CRITICAL] WORKER TIMEOUT (pid:4753)
+[2020-07-08 02:46:20 -0700] [3245] [CRITICAL] WORKER TIMEOUT (pid:4754)
+[2020-07-08 02:46:20 -0700] [3245] [CRITICAL] WORKER TIMEOUT (pid:4755)
+[2020-07-08 02:46:20 -0700] [3245] [CRITICAL] WORKER TIMEOUT (pid:4756)
+[2020-07-08 02:46:20 -0700] [3245] [CRITICAL] WORKER TIMEOUT (pid:4757)
+[2020-07-08 04:37:26 -0700] [3245] [CRITICAL] WORKER TIMEOUT (pid:4842)
+[2020-07-08 04:37:26 -0700] [3245] [CRITICAL] WORKER TIMEOUT (pid:4843)
+[2020-07-08 04:37:26 -0700] [3245] [CRITICAL] WORKER TIMEOUT (pid:4844)
+[2020-07-08 04:37:26 -0700] [3245] [CRITICAL] WORKER TIMEOUT (pid:4845)
+[2020-07-08 04:37:26 -0700] [3245] [CRITICAL] WORKER TIMEOUT (pid:4846)
+[2020-07-08 04:37:26 -0700] [3245] [CRITICAL] WORKER TIMEOUT (pid:4847)
+[2020-07-08 04:37:26 -0700] [3245] [CRITICAL] WORKER TIMEOUT (pid:4848)
+[2020-07-08 04:37:26 -0700] [3245] [CRITICAL] WORKER TIMEOUT (pid:4849)
+[2020-07-08 04:37:26 -0700] [3245] [CRITICAL] WORKER TIMEOUT (pid:4850)
+[2020-07-08 04:37:26 -0700] [3245] [CRITICAL] WORKER TIMEOUT (pid:4851)
+[2020-07-08 04:37:26 -0700] [3245] [CRITICAL] WORKER TIMEOUT (pid:4852)
+[2020-07-08 04:37:26 -0700] [3245] [CRITICAL] WORKER TIMEOUT (pid:4853)
+[2020-07-08 04:37:26 -0700] [3245] [CRITICAL] WORKER TIMEOUT (pid:4854)
+[2020-07-08 04:37:26 -0700] [3245] [CRITICAL] WORKER TIMEOUT (pid:4855)
+[2020-07-08 04:37:26 -0700] [3245] [CRITICAL] WORKER TIMEOUT (pid:4856)
+[2020-07-08 04:37:26 -0700] [3245] [CRITICAL] WORKER TIMEOUT (pid:4857)
+[2020-07-08 04:37:26 -0700] [3245] [CRITICAL] WORKER TIMEOUT (pid:4858)
+[2020-07-08 06:28:31 -0700] [3245] [CRITICAL] WORKER TIMEOUT (pid:4939)
+[2020-07-08 06:28:31 -0700] [3245] [CRITICAL] WORKER TIMEOUT (pid:4940)
+[2020-07-08 06:28:31 -0700] [3245] [CRITICAL] WORKER TIMEOUT (pid:4942)
+[2020-07-08 06:28:31 -0700] [3245] [CRITICAL] WORKER TIMEOUT (pid:4943)
+[2020-07-08 06:28:31 -0700] [3245] [CRITICAL] WORKER TIMEOUT (pid:4945)
+[2020-07-08 06:28:31 -0700] [3245] [CRITICAL] WORKER TIMEOUT (pid:4946)
+[2020-07-08 06:28:31 -0700] [3245] [CRITICAL] WORKER TIMEOUT (pid:4947)
+[2020-07-08 06:28:31 -0700] [3245] [CRITICAL] WORKER TIMEOUT (pid:4949)
+[2020-07-08 06:28:31 -0700] [3245] [CRITICAL] WORKER TIMEOUT (pid:4951)
+[2020-07-08 06:28:31 -0700] [3245] [CRITICAL] WORKER TIMEOUT (pid:4952)
+[2020-07-08 06:28:31 -0700] [3245] [CRITICAL] WORKER TIMEOUT (pid:4953)
+[2020-07-08 06:28:31 -0700] [3245] [CRITICAL] WORKER TIMEOUT (pid:4954)
+[2020-07-08 06:28:31 -0700] [3245] [CRITICAL] WORKER TIMEOUT (pid:4955)
+[2020-07-08 06:28:31 -0700] [3245] [CRITICAL] WORKER TIMEOUT (pid:4956)
+[2020-07-08 06:28:31 -0700] [3245] [CRITICAL] WORKER TIMEOUT (pid:4957)
+[2020-07-08 06:28:31 -0700] [3245] [CRITICAL] WORKER TIMEOUT (pid:4958)
+[2020-07-08 06:28:31 -0700] [3245] [CRITICAL] WORKER TIMEOUT (pid:4959)
+[2020-07-08 07:36:43 -0700] [3245] [CRITICAL] WORKER TIMEOUT (pid:5063)
+[2020-07-08 07:36:43 -0700] [3245] [CRITICAL] WORKER TIMEOUT (pid:5064)
+[2020-07-08 07:36:43 -0700] [3245] [CRITICAL] WORKER TIMEOUT (pid:5065)
+[2020-07-08 07:36:43 -0700] [3245] [CRITICAL] WORKER TIMEOUT (pid:5066)
+[2020-07-08 07:36:43 -0700] [3245] [CRITICAL] WORKER TIMEOUT (pid:5067)
+[2020-07-08 07:36:43 -0700] [3245] [CRITICAL] WORKER TIMEOUT (pid:5068)
+[2020-07-08 07:36:43 -0700] [3245] [CRITICAL] WORKER TIMEOUT (pid:5069)
+[2020-07-08 07:36:43 -0700] [3245] [CRITICAL] WORKER TIMEOUT (pid:5070)
+[2020-07-08 07:36:43 -0700] [3245] [CRITICAL] WORKER TIMEOUT (pid:5071)
+[2020-07-08 07:36:43 -0700] [3245] [CRITICAL] WORKER TIMEOUT (pid:5072)
+[2020-07-08 07:36:43 -0700] [3245] [CRITICAL] WORKER TIMEOUT (pid:5073)
+[2020-07-08 07:36:43 -0700] [3245] [CRITICAL] WORKER TIMEOUT (pid:5074)
+[2020-07-08 07:36:43 -0700] [3245] [CRITICAL] WORKER TIMEOUT (pid:5075)
+[2020-07-08 07:36:43 -0700] [3245] [CRITICAL] WORKER TIMEOUT (pid:5076)
+[2020-07-08 07:36:43 -0700] [3245] [CRITICAL] WORKER TIMEOUT (pid:5077)
+[2020-07-08 07:36:43 -0700] [3245] [CRITICAL] WORKER TIMEOUT (pid:5078)
+[2020-07-08 07:36:43 -0700] [3245] [CRITICAL] WORKER TIMEOUT (pid:5079)
