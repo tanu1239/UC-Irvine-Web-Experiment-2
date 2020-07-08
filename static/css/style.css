@@ -99,7 +99,8 @@ table {
     width: 100px;
     float: left;
     color: black;
-    margin-right: 150px;
+    margin-right: 120px;
+    margin-left: 120px;
     text-align: center;
     border-collapse: collapse;
 }
@@ -108,25 +109,25 @@ table {
 
 #tr1 {
     border: 3px solid red;
-    height: 60px;
+    height: 40px;
 }
 
 #tr2 {
     border: 3px solid blue;
-    height: 60px;
+    height: 40px;
 }
 
 
 p#left_selection_prompt {
     position: absolute;
     top: 80%;
-    left: 17%;
+    left: 22%;
     display: none;
 }
 
 p#right_selection_prompt {
     position: absolute;
     top: 80%;
-    left: 40%;
+    left: 55%;
     display: none;
 }
