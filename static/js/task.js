@@ -289,7 +289,7 @@ jsPsych.init({
     on_finish: function() {
         alert("Experiment has finished.");
         let saveData;
-        saveData = jsPsych.data.get().ignore('stimulus', 'trial_type', 'sav_this', 'trial_index', 'internal_node_id').filter({sav_this: 'keep'});
+        saveData = jsPsych.data.get().ignore(['stimulus', 'trial_type', 'trial_index', 'internal_node_id']).filterCustom(function(trial) {return trial.key_press != null});
         saveData.localSave('csv','testdata.csv');
     }
 });
