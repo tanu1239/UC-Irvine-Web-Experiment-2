@@ -93,8 +93,9 @@ Welcome & Instruction Pages: USE IMAGES INSTEAD?
 var roundInfo = [  // roundInfo matrix specifies the low info position (table1 (1), table2 (2), or neither (0) is low info),
 // horizon (5 or 10 trials) and bandit means (for table1 and table2) for each game. The low info table always has the lower
 // mean reward.
-    [1, 10, 2, 5],
-    [2, 5, 2, 5],
+    [1, 5],
+    [2, 5],
+    [0, 5]
 ];
 var currentRound = []; // currentRound holds the round specs during a particular round.
 var trialInfo = []; // trialInfo holds the info for all trials generated during a particular game.
@@ -304,7 +305,7 @@ var showReward = {
 //experiment.push(demographics);
 
 //for (let i=0; i<roundInfo.length; i++) {
-for (let i=0; i<2; i++) {
+for (let i=0; i<3; i++) {
     experiment.push(nxtRound)
     // for (let j=0; j<5; j++) {
     for (let j=0; j<roundInfo[i][1]; j++) {
