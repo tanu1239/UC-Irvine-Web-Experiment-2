@@ -190,15 +190,36 @@ function setDisplay() {
     }
 }
 
+function normalDistribution() {
+    var u1 = Math.random();
+    var u2 = Math.random();
+    while(u1 === 0) u1 = Math.random(); //Converting [0,1) to (0,1)
+    while(u2 === 0) u2 = Math.random();
+    var z0 = Math.sqrt(-2.0 * Math.log(u1)) * Math.cos(Math.PI*2 * u2);
+    var z1 = Math.sqrt(-2.0 * Math.log(u1)) * Math.sin(Math.PI*2 * u2);
+
+    return {Dist1: z0, Dist2: z1};
+}
 
 function determineReward() {
-    let distU;
+    let lowRewList = [0.4, 0.8, 1.2, 2.0];
+    let highRewList = [4, 6];
+    let lowRew = lowRewList[Math.floor(Math.random() * lowRewList.length)];
+    let highRew = highRewList[Math.floor(Math.random() * highRewList.length)];
+    let normDist;
+    normDist=normalDistribution();
     if (chosBandit === 37) {
-        distU = roundInfo[2];
-        reward = 10; // draw value from normal distribution with mean U and a fixed variance.
+        if (currentRound[0] == 1) {
+            reward = Math.round(((normDist.Dist1 + (highRew - lowRew))*0.8)*10)/10;
+        } else if (currentRound[0] == 2) {
+            reward = Math.round(((normDist.Dist1 + highRew)*0.8)*10)/10;
+        }
     } else if (chosBandit === 39) {
-        distU = roundInfo[3];
-        reward = 10; // draw value from normal distribution with mean U and a fixed variance.
+        if (currentRound[0] == 2) {
+            reward = Math.round(((normDist.Dist2 + (highRew - lowRew))*0.8)*10)/10;
+        } else if (currentRound[0] == 1) {
+            reward = Math.round(((normDist.Dist2 + highRew)*0.8)*10)/10;
+        }
     }
     return reward;
 }
