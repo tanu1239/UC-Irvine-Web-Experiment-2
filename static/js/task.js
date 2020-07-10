@@ -204,21 +204,35 @@ function normalDistribution() {
 function determineReward() {
     let lowRewList = [0.4, 0.8, 1.2, 2.0];
     let highRewList = [4, 6];
+    let RewList = [1, 2];
     let lowRew = lowRewList[Math.floor(Math.random() * lowRewList.length)];
     let highRew = highRewList[Math.floor(Math.random() * highRewList.length)];
+    let Rew = RewList[Math.floor(Math.random() * RewList.length)];
     let normDist;
     normDist=normalDistribution();
     if (chosBandit === 37) {
-        if (currentRound[0] == 1) {
+        if (currentRound[0] === 1) {
             reward = Math.round(((normDist.Dist1 + (highRew - lowRew))*0.8)*10)/10;
-        } else if (currentRound[0] == 2) {
+        } else if (currentRound[0] === 2) {
             reward = Math.round(((normDist.Dist1 + highRew)*0.8)*10)/10;
+        } else if (currentRound[0] === 0) {
+            if (Rew === 1) {
+                reward = Math.round(((normDist.Dist1 + highRew) * 0.8) * 10) / 10;
+            } else if (Rew === 2) {
+                reward = Math.round(((normDist.Dist1 + (highRew - lowRew)) * 0.8) * 10) / 10;
+            }
         }
     } else if (chosBandit === 39) {
-        if (currentRound[0] == 2) {
+        if (currentRound[0] === 2) {
             reward = Math.round(((normDist.Dist2 + (highRew - lowRew))*0.8)*10)/10;
-        } else if (currentRound[0] == 1) {
+        } else if (currentRound[0] === 1) {
             reward = Math.round(((normDist.Dist2 + highRew)*0.8)*10)/10;
+        } else if (currentRound[0] === 0) {
+            if (Rew === 1) {
+                reward = Math.round(((normDist.Dist2 + highRew) * 0.8) * 10) / 10;
+            } else if (Rew === 2) {
+                reward = Math.round(((normDist.Dist2 + (highRew - lowRew)) * 0.8) * 10) / 10;
+            }
         }
     }
     return reward;
