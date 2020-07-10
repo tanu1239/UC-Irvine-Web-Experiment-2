@@ -93,11 +93,19 @@ Welcome & Instruction Pages: USE IMAGES INSTEAD?
 var roundInfo = [  // roundInfo matrix specifies the low info position (table1 (1), table2 (2), or neither (0) is low info),
 // horizon (5 or 10 trials) and bandit means (for table1 and table2) for each game. The low info table always has the lower
 // mean reward.
-    [1, 5],
-    [2, 5],
-    [0, 5]
+    [1, 5], [2, 5], [0, 5], [1, 10], [2, 10], [0, 10], [1, 5], [2, 5], [0, 5], [1, 10], [2, 10], [0, 10],
+    [1, 5], [2, 5], [0, 5], [1, 10], [2, 10], [0, 10], [1, 5], [2, 5], [0, 5], [1, 10], [2, 10], [0, 10],
+    [1, 5], [2, 5], [0, 5], [1, 10], [2, 10], [0, 10], [1, 5], [2, 5], [0, 5], [1, 10], [2, 10], [0, 10],
+    [1, 5], [2, 5], [0, 5], [1, 10], [2, 10], [0, 10], [1, 5], [2, 5], [0, 5], [1, 10], [2, 10], [0, 10],
+    [1, 5], [2, 5], [0, 5], [1, 10], [2, 10], [0, 10], [1, 5], [2, 5], [0, 5], [1, 10], [2, 10], [0, 10],
+    [1, 5], [2, 5], [0, 5], [1, 10], [2, 10], [0, 10], [1, 5], [2, 5], [0, 5], [1, 10], [2, 10], [0, 10],
+    [1, 5], [2, 5], [0, 5], [1, 10], [2, 10], [0, 10], [1, 5], [2, 5], [0, 5], [1, 10], [2, 10], [0, 10],
+    [1, 5], [2, 5], [0, 5], [1, 10], [2, 10], [0, 10], [1, 5], [2, 5], [0, 5], [1, 10], [2, 10], [0, 10],
+    [1, 5], [2, 5], [0, 5], [1, 10], [2, 10], [0, 10], [1, 5], [2, 5], [0, 5], [1, 10], [2, 10], [0, 10],
+    [1, 5], [2, 5], [0, 5], [1, 10], [2, 10], [0, 10], [1, 5], [2, 5], [0, 5], [1, 10], [2, 10], [0, 10],
 ];
-var currentRound = []; // currentRound holds the round specs during a particular round.
+var randRoundInfo = jsPsych.randomization.shuffle(roundInfo); //Randomized order of the rounds
+// var currentRound = []; // currentRound holds the round specs during a particular round.
 var trialInfo = []; // trialInfo holds the info for all trials generated during a particular game.
 var numTrials = null; // numTrials counts trials in a game, with free choice starting at 4
 var experiment=[];
@@ -148,11 +156,13 @@ function setDisplay() {
     if (select === 0 || select === 1) {
         // change color of available cell(s)
         if (numTrials<=4) {
-            if ((currentRound[0] === 1 && avail[numTrials-1] === 1) || (currentRound[0] === 2 && avail[numTrials-1] === 0)) {
+            if ((currentRound[0] === 1 && avail[numTrials-1] === 1) || (currentRound[0] === 2 && avail[numTrials-1] === 0)
+                || (currentRound[0] === 0 && avail[numTrials-1] === 1)) {
                 document.getElementById("table1").rows[trialInfo.length].cells[0].bgColor = "green";
                 document.getElementById("table2").rows[trialInfo.length].cells[0].innerHTML = "XX";
                 document.getElementById('left_selection_prompt').style.display = "inline";
-            } else if ((currentRound[0] === 2 && avail[numTrials-1] === 1) || (currentRound[0] === 1 && avail[numTrials-1] === 0)) {
+            } else if ((currentRound[0] === 2 && avail[numTrials-1] === 1) || (currentRound[0] === 1 && avail[numTrials-1] === 0)
+                || (currentRound[0] === 0 && avail[numTrials-1] === 0)) {
                 document.getElementById("table2").rows[trialInfo.length].cells[0].bgColor = "green";
                 document.getElementById("table1").rows[trialInfo.length].cells[0].innerHTML = "XX";
                 document.getElementById('right_selection_prompt').style.display = "inline";
@@ -167,9 +177,21 @@ function setDisplay() {
             // show selection square
             // Get coordidnates from selection side (x-axis) + y*numTrials (y-axis)
             if (chosBandit === 37) {
-                document.getElementById("table1").rows[trialInfo.length].cells[0].bgColor = "gray";
+                if (document.getElementById("table1").rows[trialInfo.length].cells[0].bgColor !== "green") {
+                    alert("You can only select green slots.");
+                    chosBandit=39;
+                    document.getElementById("table2").rows[trialInfo.length].cells[0].bgColor = "gray";
+                } else if (document.getElementById("table1").rows[trialInfo.length].cells[0].bgColor === "green"){
+                    document.getElementById("table1").rows[trialInfo.length].cells[0].bgColor = "gray";
+                }
             } else if (chosBandit === 39) {
-                document.getElementById("table2").rows[trialInfo.length].cells[0].bgColor = "gray";
+                if (document.getElementById("table2").rows[trialInfo.length].cells[0].bgColor !== "green") {
+                    alert("You can only select green slots.");
+                    chosBandit=37;
+                    document.getElementById("table1").rows[trialInfo.length].cells[0].bgColor = "gray";
+                } else if (document.getElementById("table2").rows[trialInfo.length].cells[0].bgColor === "green"){
+                    document.getElementById("table2").rows[trialInfo.length].cells[0].bgColor = "gray";
+                }
             }
         }
     } else if (select === 2) {
@@ -253,7 +275,7 @@ var nxtRound = {
     choices: jsPsych.NO_KEYS,
     trial_duration: 1000,
     on_finish: function() {
-        currentRound=roundInfo.shift();
+        currentRound=randRoundInfo.shift();
         if (currentRound[0]===1 || currentRound[0]===2) {
             avail = jsPsych.randomization.shuffle(availU);
         } else if (currentRound[0]===0) {
@@ -269,7 +291,7 @@ var nxtRound = {
 var showTrial = {
     type: "html-keyboard-response",
     choices: [37,39],
-    data: {rewVal: null},
+    data: {rewVal: null, trialNum: null, roundNum: null},
     stimulus: function() {
         numTrials++;
         select = 0;
@@ -279,6 +301,8 @@ var showTrial = {
         chosBandit = data.key_press;
         reward = determineReward();
         data.rewVal = reward;
+        data.trialNum = numTrials;
+        data.roundNum = roundInfo.length - randRoundInfo.length;
     }
 };
 
@@ -304,11 +328,10 @@ var showReward = {
 
 //experiment.push(demographics);
 
-//for (let i=0; i<roundInfo.length; i++) {
-for (let i=0; i<3; i++) {
+//for (let i=0; i<randRoundInfo.length; i++) {
+for (let i=0; i<4; i++) {
     experiment.push(nxtRound)
-    // for (let j=0; j<5; j++) {
-    for (let j=0; j<roundInfo[i][1]; j++) {
+    for (let j=0; j<randRoundInfo[i][1]; j++) {
         experiment.push(fixation, showTrial, showSelect, showReward);
     }
 }
