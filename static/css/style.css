@@ -105,7 +105,11 @@ table {
     border-collapse: collapse;
 }
 
-
+#trial {
+    margin: 0 auto;
+    width: 800px;
+    text-align: center;
+}
 
 #tr1 {
     border: 3px solid red;

@@ -2,18 +2,31 @@
  * Requires:
  *     psiturk.js
  *     utils.js
-
+*/
 // Initalize psiturk object
 var psiTurk = new PsiTurk(uniqueId, adServerLoc, mode);
 
 var mycondition = condition;  // these two variables are passed by the psiturk server process
 var mycounterbalance = counterbalance;  // they tell you which condition you have been assigned to
-
+var subject_id = uniqueID();
 
 // All HTML pages to be loaded
 var pages = [
     "demographics.html",
+    "instruct-1.html",
+    "instruct-2.html",
+    "instruct-3.html",
+    "instruct-4.html",
+    "instruct-5.html",
+    "instruct-6.html",
+    "instruct-7.html",
 ];
+
+/* Subject ID generation */
+function uniqueID() {
+    let id = Math.random().toString(36).substring(2) + Date.now().toString(36);
+    return id;
+}
 
 /********************
  * HTML manipulation
@@ -75,21 +88,57 @@ var demographics = {
  * EXPLORATION GAME*
  ********************/
 
-/*
-Welcome & Instruction Pages: USE IMAGES INSTEAD?
+// Welcome & Instruction Pages
+var instruction1 = {
+    type: 'external-html',
+    url: "instruct-1.html",
+    cont_btn: "next",
+};
 
-    var instructions = {
-        type: "instructions",
-        pages: [instruct_text1,instruct_text2,instruct_text3,instruct_text4],
-        show_clickable_nav: true,
-        button_label_next: label_next_button,
-        allow_backward: true,
-    };
+var instruction2 = {
+    type: 'external-html',
+    url: "instruct-2.html",
+    cont_btn: "next",
+};
 
-*/
+var instruction3 = {
+    type: 'external-html',
+    url: "instruct-3.html",
+    cont_btn: "next",
+};
 
+var instruction4 = {
+    type: 'external-html',
+    url: "instruct-4.html",
+    cont_btn: "next",
+};
+
+var instruction5 = {
+    type: 'external-html',
+    url: "instruct-5.html",
+    cont_btn: "next",
+};
+
+var instruction6 = {
+    type: 'external-html',
+    url: "instruct-6.html",
+    cont_btn: "next",
+};
+
+var instruction7 = {
+    type: 'external-html',
+    url: "instruct-7.html",
+    cont_btn: "next",
+};
+
+var instruction8 = {
+    type: 'external-html',
+    url: "instruct-8.html",
+    cont_btn: "next",
+};
 
 // Global variables:
+var experiment = [];
 var roundInfo = [  // roundInfo matrix specifies the low info position (table1 (1), table2 (2), or neither (0) is low info),
 // horizon (5 or 10 trials) and bandit means (for table1 and table2) for each game. The low info table always has the lower
 // mean reward.
@@ -108,13 +157,11 @@ var randRoundInfo = jsPsych.randomization.shuffle(roundInfo); //Randomized order
 // var currentRound = []; // currentRound holds the round specs during a particular round.
 var trialInfo = []; // trialInfo holds the info for all trials generated during a particular game.
 var numTrials = null; // numTrials counts trials in a game, with free choice starting at 4
-var experiment=[];
 var chosBandit = null;
 var select = null;
 var reward = null;
 var availU = [0, 0, 0, 1];
 var availB = [0, 0, 1, 1];
-
 
 
 /* Stimulus HTML template for the choice screen: USE TABLE FOR TRIAL INFO*/
@@ -269,6 +316,13 @@ var fixation = {
     trial_duration: 1000,
 };
 
+var blank = {
+    type: 'html-keyboard-response',
+    stimulus: '<div style="font-size:60px;"></div>',
+    choices: jsPsych.NO_KEYS,
+    trial_duration: 1000,
+};
+
 var nxtRound = {
     type: 'html-keyboard-response',
     stimulus: '<div style="font-size:35px;">Wait for the next gambling round to begin</div>',
@@ -291,7 +345,7 @@ var nxtRound = {
 var showTrial = {
     type: "html-keyboard-response",
     choices: [37,39],
-    data: {rewVal: null, trialNum: null, roundNum: null},
+    data: {availKey: null, rewVal: null, trialNum: null, roundNum: null},
     stimulus: function() {
         numTrials++;
         select = 0;
@@ -299,6 +353,17 @@ var showTrial = {
     },
     on_finish: function(data) {
         chosBandit = data.key_press;
+        if (numTrials<=4) {
+            if ((currentRound[0] === 1 && avail[numTrials-1] === 1) || (currentRound[0] === 2 && avail[numTrials-1] === 0)
+            || (currentRound[0] === 0 && avail[numTrials-1] === 1)) {
+            data.availKey=37;
+        } else if ((currentRound[0] === 2 && avail[numTrials-1] === 1) || (currentRound[0] === 1 && avail[numTrials-1] === 0)
+            || (currentRound[0] === 0 && avail[numTrials-1] === 0)) {
+                data.availKey = 39;
+            }
+        } else if (numTrials>4) {
+            data.availKey=0;
+        }
         reward = determineReward();
         data.rewVal = reward;
         data.trialNum = numTrials;
@@ -326,14 +391,16 @@ var showReward = {
     }
 };
 
-//experiment.push(demographics);
+experiment.push(instruction1, demographics, instruction2, instruction3,instruction4,instruction5,instruction6,instruction7,instruction8);
+
 
 //for (let i=0; i<randRoundInfo.length; i++) {
-for (let i=0; i<4; i++) {
+for (let i=0; i<2; i++) {
     experiment.push(nxtRound)
     for (let j=0; j<randRoundInfo[i][1]; j++) {
         experiment.push(fixation, showTrial, showSelect, showReward);
     }
+    experiment.push(blank)
 }
 
 
@@ -343,10 +410,9 @@ for (let i=0; i<4; i++) {
  ******************/
 
 jsPsych.init({
-    //timeline: [instruction1, instruction2, instruction3, instructions4, showRound]
     timeline: experiment,
     on_finish: function() {
-        alert("Experiment has finished.");
+        alert("The experiment has finished.");
         let saveData;
         saveData = jsPsych.data.get().ignore(['stimulus', 'trial_type', 'trial_index', 'internal_node_id']).filterCustom(function(trial) {return trial.key_press != null});
         saveData.localSave('csv','testdata.csv');
