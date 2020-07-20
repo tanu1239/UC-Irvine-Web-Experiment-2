@@ -401,7 +401,7 @@ experiment.push(instruction1, demographics, pssquestionnaire, instruction2, inst
 
 
 //for (let i=0; i<randRoundInfo.length; i++) {
-for (let i=0; i<1; i++) {
+for (let i=0; i<2; i++) {
     experiment.push(nxtRound)
     for (let j=0; j<randRoundInfo[i][1]; j++) {
         experiment.push(fixation, showTrial, showSelect, showReward);
