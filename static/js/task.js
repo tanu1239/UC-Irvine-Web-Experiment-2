@@ -15,11 +15,6 @@ var pages = [
     "demographics.html",
     "instruct-1.html",
     "instruct-2.html",
-    "instruct-3.html",
-    "instruct-4.html",
-    "instruct-5.html",
-    "instruct-6.html",
-    "instruct-7.html",
 ];
 
 /* Subject ID generation */
@@ -73,6 +68,34 @@ var check_demo = function() {
     }
 }
 
+var check_PSS = function() {
+    var pssNames = ["1","2","3","4","5","6","7","8","9","10"];
+    var pssResponses = [];
+    let result;
+    for (var j = 0; j < pssNames.length; j++) {
+        var checkit = 0;
+        var pssVal = document.getElementsByName(pssNames[j]);
+        for (var i = 0; i < pssVal.length; i++) {
+            if (pssVal[i].checked) {
+                pssResponses[j] = pssVal[i].value; //
+                checkit++;
+            }
+        }
+        if (checkit === 0) {
+            alert("Please answer all of the questions on this page to complete the study.");
+            result = true;
+            return false;
+        } else {
+            result = false
+        }
+    }
+    if (result === true) {
+        return false;
+    } else {
+        jsPsych.data.addProperties({pssResp: pssResponses});
+        return true;
+    }
+};
 
 // specify the demographics file
 var demographics = {
@@ -82,7 +105,13 @@ var demographics = {
     check_fn: check_demo
 }
 
-
+var pssquestionnaire = {
+    type:'external-html',
+    url: "PSS.html",
+    execute_script: true,
+    cont_btn: "submitPSS",
+    check_fn: check_PSS
+};
 
 /********************
  * EXPLORATION GAME*
@@ -101,41 +130,17 @@ var instruction2 = {
     cont_btn: "next",
 };
 
-var instruction3 = {
-    type: 'external-html',
-    url: "instruct-3.html",
-    cont_btn: "next",
+var instructions = {
+    type: "instructions",
+    pages: ['<img src="/static/images/Instructions3.png">',
+        '<img src="/static/images/Instructions4.png">',
+        '<img src="/static/images/Instructions5.png">',
+        '<img src="/static/images/Instructions6.png">',
+        '<img src="/static/images/Instructions7.png">',
+        '<img src="/static/images/Instructions8.png">'],
+    show_clickable_nav: true
 };
 
-var instruction4 = {
-    type: 'external-html',
-    url: "instruct-4.html",
-    cont_btn: "next",
-};
-
-var instruction5 = {
-    type: 'external-html',
-    url: "instruct-5.html",
-    cont_btn: "next",
-};
-
-var instruction6 = {
-    type: 'external-html',
-    url: "instruct-6.html",
-    cont_btn: "next",
-};
-
-var instruction7 = {
-    type: 'external-html',
-    url: "instruct-7.html",
-    cont_btn: "next",
-};
-
-var instruction8 = {
-    type: 'external-html',
-    url: "instruct-8.html",
-    cont_btn: "next",
-};
 
 // Global variables:
 var experiment = [];
@@ -345,7 +350,7 @@ var nxtRound = {
 var showTrial = {
     type: "html-keyboard-response",
     choices: [37,39],
-    data: {availKey: null, rewVal: null, trialNum: null, roundNum: null},
+    data: {availKey: null, rewVal: null, trialNum: null, roundNum: null, currRound: null},
     stimulus: function() {
         numTrials++;
         select = 0;
@@ -368,6 +373,7 @@ var showTrial = {
         data.rewVal = reward;
         data.trialNum = numTrials;
         data.roundNum = roundInfo.length - randRoundInfo.length;
+        data.currRound = currentRound;
     }
 };
 
@@ -391,11 +397,11 @@ var showReward = {
     }
 };
 
-experiment.push(instruction1, demographics, instruction2, instruction3,instruction4,instruction5,instruction6,instruction7,instruction8);
+experiment.push(instruction1, demographics, pssquestionnaire, instruction2, instructions);
 
 
 //for (let i=0; i<randRoundInfo.length; i++) {
-for (let i=0; i<2; i++) {
+for (let i=0; i<1; i++) {
     experiment.push(nxtRound)
     for (let j=0; j<randRoundInfo[i][1]; j++) {
         experiment.push(fixation, showTrial, showSelect, showReward);
