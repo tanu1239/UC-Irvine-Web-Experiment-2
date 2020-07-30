@@ -109,30 +109,39 @@ var check_ELS = function() {
     for (var j = 0; j < elsNames.length; j++) {
         var checkit = 0;
         var checktxt = 0;
+        var checkNotxt = 0;
         var elsVal = document.getElementsByName(elsNames[j]);
         var elsText = document.getElementById(ageIDs[j]).value;
         for (var i = 0; i < elsVal.length; i++) {
             if (elsVal[i].checked) {
                 elsResponses[j] = elsVal[i].value; // yes=0 and no=1
                 checkit++;
-                if (elsVal[i].value === "0/" && elsText.length < 2) { //if question marked yes & no txt
+                if (elsVal[i].value === "0/" && elsText.length < 1) { //if question marked yes & no txt
                     checktxt++;
-                } else if (elsVal[i].value === "0/" && elsText.length === 2) {
+                } else if (elsVal[i].value === "1/" && elsText.length >=1) { //if question marked yes & no txt
+                    checkNotxt++;
+                } else if (elsVal[i].value === "0/" && elsText.length >=1) {
                     elsAges[j]=elsText;
                 } else if (elsVal[i].value === "1/" ) {
                     elsAges[j]=0;
                 }
             }
         }
-        if (checkit > 0 && checktxt>0) {
-            alert("For every item checked Yes, please enter your age in the corresponding text box.");
-            result = true;
-            return false;
-        } else if (checkit === 0 && checktxt===0) {
+        if (checkit > 0 && checktxt+checkNotxt > 0) {
+            if (checktxt > 0) {
+                alert("For every item checked Yes, please enter your age in the corresponding text box.");
+                result = true;
+                return false;
+            } else if (checkNotxt > 0) {
+                alert("Do not enter an age unless checking Yes.");
+                result = true;
+                return false;
+            }
+        } else if (checkit === 0) {
             alert("Please answer all of the questions on this page to complete the study.");
             result = true;
             return false;
-        } else {
+        } else if (checkit > 0 && checktxt+checkNotxt === 0) {
             result = false;
         }
     }
