@@ -13,6 +13,8 @@ var subject_id = uniqueID();
 // All HTML pages to be loaded
 var pages = [
     "demographics.html",
+    "ELS.html",
+    "pss.html",
     "instruct-1.html",
     "instruct-2.html",
 ];
@@ -97,7 +99,53 @@ var check_PSS = function() {
     }
 };
 
-// specify the demographics file
+
+var check_ELS = function() {
+    var elsNames = ["1", "2", "3", "4", "5", "6", "7", "8", "9", "10", "11", "12", "13", "14", "15", "16", "17"];
+    var ageIDs = ["1", "2", "3", "4", "5", "6", "7", "8", "9", "10", "11", "12", "13", "14", "15", "16", "17"];
+    var elsResponses = [];
+    var elsAges = [];
+    let result;
+    for (var j = 0; j < elsNames.length; j++) {
+        var checkit = 0;
+        var checktxt = 0;
+        var elsVal = document.getElementsByName(elsNames[j]);
+        var elsText = document.getElementById(ageIDs[j]).value;
+        for (var i = 0; i < elsVal.length; i++) {
+            if (elsVal[i].checked) {
+                elsResponses[j] = elsVal[i].value; // yes=0 and no=1
+                checkit++;
+                if (elsVal[i].value === "0/" && elsText.length < 2) { //if question marked yes & no txt
+                    checktxt++;
+                } else if (elsVal[i].value === "0/" && elsText.length === 2) {
+                    elsAges[j]=elsText;
+                } else if (elsVal[i].value === "1/" ) {
+                    elsAges[j]=0;
+                }
+            }
+        }
+        if (checkit > 0 && checktxt>0) {
+            alert("For every item checked Yes, please enter your age in the corresponding text box.");
+            result = true;
+            return false;
+        } else if (checkit === 0 && checktxt===0) {
+            alert("Please answer all of the questions on this page to complete the study.");
+            result = true;
+            return false;
+        } else {
+            result = false;
+        }
+    }
+    if (result === true) {
+        return false;
+    } else {
+        jsPsych.data.addProperties({elsResp: elsResponses});
+        jsPsych.data.addProperties({elsAge: elsAges});
+        return true;
+    }
+};
+
+// specify the questionnaire files
 var demographics = {
     type: 'external-html',
     url: "demographics.html",
@@ -111,6 +159,14 @@ var pssquestionnaire = {
     execute_script: true,
     cont_btn: "submitPSS",
     check_fn: check_PSS
+};
+
+var elsquestionnaire = {
+    type:'external-html',
+    url: "ELS.html",
+    execute_script: true,
+    cont_btn: "submitELSQ",
+    check_fn: check_ELS
 };
 
 /********************
@@ -397,11 +453,11 @@ var showReward = {
     }
 };
 
-experiment.push(instruction1, demographics, pssquestionnaire, instruction2, instructions);
-
+//experiment.push(instruction1, demographics, pssquestionnaire, instruction2, instructions);
+experiment.push(elsquestionnaire)
 
 //for (let i=0; i<randRoundInfo.length; i++) {
-for (let i=0; i<2; i++) {
+for (let i=0; i<1; i++) {
     experiment.push(nxtRound)
     for (let j=0; j<randRoundInfo[i][1]; j++) {
         experiment.push(fixation, showTrial, showSelect, showReward);
