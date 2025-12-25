@@ -1,0 +1,21 @@
+# Secrets
+key.json
+.env
+
+# Node
+node_modules/
+npm-debug.log*
+
+# Firebase
+.firebase/
+
+# Python
+__pycache__/
+*.pyc
+.venv/
+
+# Editors / OS
+.idea/
+.vscode/
+.DS_Store
+Thumbs.db
